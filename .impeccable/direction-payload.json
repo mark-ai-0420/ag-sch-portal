@@ -1,0 +1,133 @@
+{
+  "title": "Choose the visual world for Cedar Grove Elementary Portal",
+  "question": "The roll assigned The Cedar Grove Hallway Ledger & Wayfinding System. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Cedar Grove Hallway Ledger & Wayfinding System",
+      "kicker": "THE ROLL",
+      "lineage": "Classic elementary school wayfinding, door placards & classroom ledgers",
+      "thesis": "Dignified, warm, high-contrast operational ledger that treats parents and teachers like an aligned community.",
+      "palette": [
+        "#FAF6EE",
+        "#1B4D3E",
+        "#C55221",
+        "#CC8800",
+        "#111827"
+      ],
+      "materials": [
+        "warm cream board",
+        "enameled door plaques",
+        "tactile ledger cards",
+        "forest & amber directional ink"
+      ],
+      "viewport": "Homeroom muster strip & role wayfinding at the top, tactile student cards with authorized pickup photos, standards mastery bars, and quiet-hours indicator.",
+      "risk": "Can feel overly institutional if typography and badge accents lack warmth.",
+      "raised": [
+        {
+          "from": "wayfinding-cartography-signage-midnight-transit-diagram",
+          "raise": "Disciplined transit line clarity for attendance muster and standards growth tracks."
+        },
+        {
+          "from": "textiles-weave-drape-fashion-sneaker-box-stacks",
+          "raise": "End-label indexing where each student, classroom, and excuse note is a clear, labeled container."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "model-pick",
+      "label": "The Classroom Pocket Chart & Cubby Organizer",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Tactile felt pocket charts & elementary cubby labels",
+      "thesis": "Friendly, physical, modular card organization with color-coded subject tabs and student badges.",
+      "palette": [
+        "#FFFDF8",
+        "#2E5B88",
+        "#E67E22",
+        "#27AE60",
+        "#2C3E50"
+      ],
+      "materials": [
+        "tactile felt slots",
+        "cardstock slips",
+        "colored brass rivets"
+      ],
+      "viewport": "Visual cubby grid of students, morning attendance pins, and quick-access excuse flags.",
+      "risk": "Also where most elementary school UI runs land; risks reading toy-like if over-rounded.",
+      "comp": ".impeccable/mocks/decision/model-pick.webp"
+    },
+    {
+      "id": "wayfinding-cartography-signage-midnight-transit-diagram",
+      "label": "Midnight Transit Diagram",
+      "verdict": "competitive",
+      "lineage": "metropolitan rail diagram & enamel murals",
+      "thesis": "Movement, schedule, and grade-progression disciplined as an enamel transit line.",
+      "palette": [
+        "#0F172A",
+        "#FFFFFF",
+        "#C55221",
+        "#16A34A",
+        "#38BDF8"
+      ],
+      "materials": [
+        "enamel mural",
+        "disciplined 45/90° vector lines",
+        "interchange tokens"
+      ],
+      "viewport": "Deep midnight canvas with luminous attendance corridors and standards achievement stations.",
+      "case": "Holds high operational clarity for schedules and attendance, but feels cold for early elementary parents.",
+      "risk": "Reads technical-industrial rather than community-school.",
+      "comp": ".impeccable/mocks/decision/challenger-transit.webp",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp"
+    },
+    {
+      "id": "textiles-weave-drape-fashion-sneaker-box-stacks",
+      "label": "Sneaker Box Stacks",
+      "verdict": "declined",
+      "lineage": "retail footwear stockrooms & box end-labels",
+      "palette": [
+        "#C55221",
+        "#111827",
+        "#FFFFFF"
+      ],
+      "materials": [
+        "cardboard box board",
+        "one-line silhouette art",
+        "end-label grids"
+      ],
+      "case": "Loses on audience identification; parents do not identify their children's classrooms with shoe warehouse stacks.",
+      "kept": "End-label indexing: dense, scannable student cards with status callouts.",
+      "hero": "https://impeccable.style/worlds/cards/textiles-weave-drape-fashion-sneaker-box-stacks-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "The Standard EdTech Dashboard",
+    "thesis": "What this category ships, executed impeccably.",
+    "palette": [
+      "#FFFFFF",
+      "#F8FAFC",
+      "#2563EB",
+      "#0F172A"
+    ],
+    "materials": [
+      "clean white cards",
+      "generic dashboard widgets"
+    ],
+    "viewport": "The arrangement a visitor expects, at full craft.",
+    "risk": "Indistinguishable from generic SaaS, lacks elementary school identity and warmth.",
+    "comp": ".impeccable/mocks/decision/canon.webp"
+  },
+  "steer": true
+}

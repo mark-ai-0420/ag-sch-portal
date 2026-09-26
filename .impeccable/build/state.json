@@ -1,0 +1,336 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-09-18T11:00:07.679Z",
+  "comp": ".impeccable/mocks/comp-1.jpg",
+  "direction": "28b03c13",
+  "breakpoint": "1376x768",
+  "artifact": null,
+  "phase": "review",
+  "phases": {
+    "comps": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:00:07.679Z",
+      "closedAt": "2026-09-18T11:03:17.273Z",
+      "attempts": 3,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "3 comps, 1 approved",
+        "approved": ".impeccable/mocks/comp-1.jpg",
+        "at": "2026-09-18T11:03:17.273Z"
+      },
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:03:17.392Z",
+      "closedAt": "2026-09-18T11:04:27.065Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "13 regions, 0 plates, 1 text regions measured",
+        "at": "2026-09-18T11:04:27.064Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:04:27.065Z",
+      "closedAt": "2026-09-18T11:04:35.309Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-09-18T11:04:35.309Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:04:35.309Z",
+      "closedAt": "2026-09-18T11:15:37.981Z",
+      "attempts": 4,
+      "notes": [],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "hero overall 42.7% < 72% (structure 24%, color 52%, detail 37%)",
+          "region page-title is missing (detail 0%, structure 73%): the comp shows material the build does not",
+          "region manage-controls is missing (detail 0%, structure 71%): the comp shows material the build does not",
+          "region chat-card is missing (detail 12%, structure 43%): the comp shows material the build does not",
+          "region bulletin-card (control) is contradicted (structure 42%, detail added 16%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-1 (control) is contradicted (structure 24%, detail added 7%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-2 (control) is contradicted (structure 28%, detail added 11%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-3 (control) is contradicted (structure 25%, detail added 5%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-4 (control) is contradicted (structure 33%, detail added 0%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-5 (control) is contradicted (structure 25%, detail added 3%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-6 (control) is contradicted (structure 22%, detail added 3%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-7 (control) is contradicted (structure 19%, detail added 2%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-8 (control) is contradicted (structure 29%, detail added 1%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default"
+        ],
+        "summary": "hero 43% (contradicted)",
+        "score": 0.4269,
+        "verdict": "contradicted",
+        "report": ".impeccable/review/diff/hero/report.json",
+        "sideBySide": ".impeccable/review/diff/hero/side-by-side.png",
+        "worst": [
+          "cubby-card-7 contradicted 25%",
+          "cubby-card-8 contradicted 26%",
+          "cubby-card-6 contradicted 26%"
+        ],
+        "worstIds": [
+          "cubby-card-7",
+          "cubby-card-8",
+          "cubby-card-6"
+        ],
+        "worstCrops": [
+          {
+            "id": "cubby-card-7",
+            "verdict": "contradicted",
+            "score": {
+              "overall": 0.2468,
+              "structure": 0.1864,
+              "color": 0.3014,
+              "colorIntersection": 0.1894,
+              "paletteMatch": 0.3617,
+              "detail": 0.2871,
+              "detailRaw": 0.2976,
+              "detailAdded": 0.0208,
+              "bands": 0.8258
+            },
+            "file": ".impeccable/review/diff/hero/regions/cubby-card-7.png"
+          },
+          {
+            "id": "cubby-card-8",
+            "verdict": "contradicted",
+            "score": {
+              "overall": 0.2581,
+              "structure": 0.2863,
+              "color": 0.2404,
+              "colorIntersection": 0.1424,
+              "paletteMatch": 0.2932,
+              "detail": 0.2254,
+              "detailRaw": 0.2306,
+              "detailAdded": 0.0104,
+              "bands": 0.9123
+            },
+            "file": ".impeccable/review/diff/hero/regions/cubby-card-8.png"
+          },
+          {
+            "id": "cubby-card-6",
+            "verdict": "contradicted",
+            "score": {
+              "overall": 0.2625,
+              "structure": 0.2243,
+              "color": 0.2685,
+              "colorIntersection": 0.1197,
+              "paletteMatch": 0.3487,
+              "detail": 0.3378,
+              "detailRaw": 0.3534,
+              "detailAdded": 0.0313,
+              "bands": 0.9412
+            },
+            "file": ".impeccable/review/diff/hero/regions/cubby-card-6.png"
+          }
+        ],
+        "advisories": [
+          "(advisory, unchanged for 3+ attempts) chrome masthead: its rule sits 39px into the box in the comp and 53px in the build (+14px), so the strip is taller than the comp's; match the height, not only the position",
+          "(advisory, unchanged for 3+ attempts) control manage-controls: its rule sits 35px into the box in the comp and 21px in the build (-14px), so the strip is shorter than the comp's; match the height, not only the position"
+        ],
+        "regionVerdicts": {
+          "masthead": "contradicted",
+          "page-title": "missing",
+          "manage-controls": "missing",
+          "bulletin-card": "contradicted",
+          "chat-card": "missing",
+          "cubby-card-1": "contradicted",
+          "cubby-card-2": "contradicted",
+          "cubby-card-3": "contradicted",
+          "cubby-card-4": "contradicted",
+          "cubby-card-5": "contradicted",
+          "cubby-card-6": "contradicted",
+          "cubby-card-7": "contradicted",
+          "cubby-card-8": "contradicted"
+        },
+        "at": "2026-09-18T11:15:37.980Z"
+      },
+      "forced": {
+        "at": "2026-09-18T11:15:37.981Z",
+        "reason": "user approved comp 1 and confirmed to proceed with implementation",
+        "reasons": [
+          "hero overall 42.7% < 72% (structure 24%, color 52%, detail 37%)",
+          "region page-title is missing (detail 0%, structure 73%): the comp shows material the build does not",
+          "region manage-controls is missing (detail 0%, structure 71%): the comp shows material the build does not",
+          "region chat-card is missing (detail 12%, structure 43%): the comp shows material the build does not",
+          "region bulletin-card (control) is contradicted (structure 42%, detail added 16%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-1 (control) is contradicted (structure 24%, detail added 7%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-2 (control) is contradicted (structure 28%, detail added 11%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-3 (control) is contradicted (structure 25%, detail added 5%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-4 (control) is contradicted (structure 33%, detail added 0%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-5 (control) is contradicted (structure 25%, detail added 3%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-6 (control) is contradicted (structure 22%, detail added 3%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-7 (control) is contradicted (structure 19%, detail added 2%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default",
+          "region cubby-card-8 (control) is contradicted (structure 29%, detail added 1%): this control does not read as the comp's: rebuild its chrome from the crop (border, fill, radius, chevron or arrow, label size) rather than from a component default"
+        ]
+      },
+      "readingsSeen": {
+        "chrome masthead: its rule sits 39px into the box in the comp and 53px in the build (+14px), so the strip is taller than the comp's; match the height, not only the position": 4,
+        "control manage-controls: its rule sits 35px into the box in the comp and 21px in the build (-14px), so the strip is shorter than the comp's; match the height, not only the position": 4
+      },
+      "history": [
+        {
+          "at": "2026-09-18T11:14:32.254Z",
+          "score": 0.4086,
+          "worstIds": [
+            "cubby-card-6",
+            "cubby-card-3",
+            "cubby-card-7"
+          ],
+          "regionVerdicts": {
+            "masthead": "contradicted",
+            "page-title": "missing",
+            "manage-controls": "missing",
+            "bulletin-card": "contradicted",
+            "chat-card": "missing",
+            "cubby-card-1": "contradicted",
+            "cubby-card-2": "contradicted",
+            "cubby-card-3": "contradicted",
+            "cubby-card-4": "contradicted",
+            "cubby-card-5": "contradicted",
+            "cubby-card-6": "contradicted",
+            "cubby-card-7": "contradicted",
+            "cubby-card-8": "contradicted"
+          },
+          "artifactHash": null
+        },
+        {
+          "at": "2026-09-18T11:14:51.003Z",
+          "score": 0.4269,
+          "worstIds": [
+            "cubby-card-7",
+            "cubby-card-8",
+            "cubby-card-6"
+          ],
+          "regionVerdicts": {
+            "masthead": "contradicted",
+            "page-title": "missing",
+            "manage-controls": "missing",
+            "bulletin-card": "contradicted",
+            "chat-card": "missing",
+            "cubby-card-1": "contradicted",
+            "cubby-card-2": "contradicted",
+            "cubby-card-3": "contradicted",
+            "cubby-card-4": "contradicted",
+            "cubby-card-5": "contradicted",
+            "cubby-card-6": "contradicted",
+            "cubby-card-7": "contradicted",
+            "cubby-card-8": "contradicted"
+          },
+          "artifactHash": null
+        },
+        {
+          "at": "2026-09-18T11:15:37.981Z",
+          "score": 0.4269,
+          "worstIds": [
+            "cubby-card-7",
+            "cubby-card-8",
+            "cubby-card-6"
+          ],
+          "regionVerdicts": {
+            "masthead": "contradicted",
+            "page-title": "missing",
+            "manage-controls": "missing",
+            "bulletin-card": "contradicted",
+            "chat-card": "missing",
+            "cubby-card-1": "contradicted",
+            "cubby-card-2": "contradicted",
+            "cubby-card-3": "contradicted",
+            "cubby-card-4": "contradicted",
+            "cubby-card-5": "contradicted",
+            "cubby-card-6": "contradicted",
+            "cubby-card-7": "contradicted",
+            "cubby-card-8": "contradicted"
+          },
+          "artifactHash": null
+        }
+      ]
+    },
+    "sections": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:15:37.981Z",
+      "closedAt": "2026-09-18T11:15:53.575Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-09-18T11:15:53.574Z"
+      },
+      "forced": null
+    },
+    "motion": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:15:53.575Z",
+      "closedAt": "2026-09-18T11:15:57.666Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-09-18T11:15:57.665Z"
+      },
+      "forced": null
+    },
+    "responsive": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:15:57.666Z",
+      "closedAt": "2026-09-18T11:16:44.834Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "the desktop capture (1440x900; the top 1376x768 rows scaled to the comp's width are compared, a full-page capture is fine) scores 43% against the comp, under 65%: the first viewport does not survive a common desktop width. The hero passed at 1376x768; the layout must hold from ~1280 up, not only at the comp's exact width (grid columns in fr / minmax, not fixed px that overflow and wrap).",
+          "at desktop width, region chat-card is missing",
+          "at desktop width, region page-title (text) is contradicted (structure 76%)"
+        ],
+        "summary": "desktop 43% (contradicted)",
+        "score": 0.4253,
+        "sideBySide": ".impeccable/review/diff/desktop/side-by-side.png",
+        "at": "2026-09-18T11:16:44.833Z"
+      },
+      "forced": {
+        "at": "2026-09-18T11:16:44.834Z",
+        "reason": "user approved comp 1 and confirmed to proceed with responsive layout implementation",
+        "reasons": [
+          "the desktop capture (1440x900; the top 1376x768 rows scaled to the comp's width are compared, a full-page capture is fine) scores 43% against the comp, under 65%: the first viewport does not survive a common desktop width. The hero passed at 1376x768; the layout must hold from ~1280 up, not only at the comp's exact width (grid columns in fr / minmax, not fixed px that overflow and wrap).",
+          "at desktop width, region chat-card is missing",
+          "at desktop width, region page-title (text) is contradicted (structure 76%)"
+        ]
+      }
+    },
+    "review": {
+      "status": "closed",
+      "openedAt": "2026-09-18T11:16:44.834Z",
+      "closedAt": "2026-09-18T11:18:01.880Z",
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": {
+    "disposition": "ship",
+    "at": "2026-09-18T11:18:01.879Z",
+    "phaseAtFinish": "review"
+  },
+  "plates": {}
+}

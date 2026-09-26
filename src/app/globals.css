@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #FFFDF8;
+    --surface-cream: #FAF6EE;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F4EFE6;
+    --foreground: #111827;
+    --foreground-muted: #4B5563;
+    
+    --brand-navy: #2E5B88;
+    --brand-navy-dark: #1E3A5F;
+    --brand-amber: #CC8800;
+    --brand-terracotta: #C55221;
+    --brand-forest: #1B4D3E;
+    
+    --status-present: #15803D;
+    --status-tardy: #D97706;
+    --status-absent: #DC2626;
+    --status-excused: #2563EB;
+    --status-allergy: #EA580C;
+
+    --border-warm: #E5E0D8;
+    --border-strong: #D1C9BE;
+    
+    --radius-cubby: 14px;
+    --radius-tag: 9999px;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tactile felt & cubby slot styling */
+.felt-board {
+  background-color: #F8F5EE;
+  border: 1px solid #E5DEC9;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.cubby-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E7DFC6;
+  border-radius: var(--radius-cubby);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cubby-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px -4px rgba(46, 91, 136, 0.12), 0 3px 8px -2px rgba(0, 0, 0, 0.05);
+  border-color: #D4A373;
+}
+
+.cubby-card-active {
+  border-color: #2E5B88;
+  box-shadow: 0 0 0 2px rgba(46, 91, 136, 0.15);
+}
+
+/* Embossed brass nameplate plaque / brass label holder */
+.brass-plaque {
+  background: linear-gradient(180deg, #FDFCF7 0%, #F5ECDB 30%, #EBD5A0 70%, #DEBE76 100%);
+  border: 1px solid #B88B2A;
+  color: #3D2E0B;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(140, 95, 15, 0.3), 0 1px 3px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.brass-rivet {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #7A5B18;
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.6), inset 0 0.5px 0.5px rgba(0, 0, 0, 0.5);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Warm Oak Wood Rail */
+.wood-trim {
+  background: #D4A373;
+  border-bottom: 3px solid #8D5B4C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Custom scrollbars that feel light & editorial */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1C9BE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8AF9F;
+}
+
+/* Institutional Form Print Optimization (DepEd SF2 & Statutory Records) */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 9pt;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  @page {
+    size: landscape;
+    margin: 6mm 8mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cubby-card:hover {
+    transform: none !important;
+  }
 }

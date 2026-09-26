@@ -1,0 +1,542 @@
+{
+  "tool": "comp-diff",
+  "version": 1,
+  "createdAt": "2026-09-18T11:16:44.827Z",
+  "label": "desktop",
+  "comp": ".impeccable/mocks/comp-1.jpg",
+  "build": ".impeccable/review/desktop.png",
+  "spec": ".impeccable/build/spec.json",
+  "compSize": "1376x768",
+  "buildSize": "1440x900",
+  "align": "top",
+  "overall": 0.4253,
+  "verdict": "contradicted",
+  "scores": {
+    "overall": 0.4253,
+    "structure": 0.2685,
+    "color": 0.4636,
+    "colorIntersection": 0.2627,
+    "paletteMatch": 0.5718,
+    "detail": 0.34,
+    "detailRaw": 0.3608,
+    "detailAdded": 0.0417,
+    "bands": 0.8696
+  },
+  "palette": {
+    "comp": [
+      {
+        "hex": "#f6f3e4",
+        "coverage": 0.6162
+      },
+      {
+        "hex": "#3c5265",
+        "coverage": 0.2405
+      },
+      {
+        "hex": "#8d806f",
+        "coverage": 0.0795
+      },
+      {
+        "hex": "#427641",
+        "coverage": 0.0248
+      },
+      {
+        "hex": "#d1cdc7",
+        "coverage": 0.0219
+      },
+      {
+        "hex": "#14100c",
+        "coverage": 0.017
+      }
+    ],
+    "build": [
+      {
+        "hex": "#f7f7f6",
+        "coverage": 0.8883
+      },
+      {
+        "hex": "#2d5b8b",
+        "coverage": 0.0835
+      },
+      {
+        "hex": "#bbc1cc",
+        "coverage": 0.0086
+      },
+      {
+        "hex": "#596e82",
+        "coverage": 0.008
+      },
+      {
+        "hex": "#8b9aa8",
+        "coverage": 0.0066
+      },
+      {
+        "hex": "#0a1a2a",
+        "coverage": 0.0051
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "masthead",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.1,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.396,
+        "structure": 0.7163,
+        "color": 0.293,
+        "colorIntersection": 0.0072,
+        "paletteMatch": 0.4469,
+        "detail": 0.0882,
+        "detailRaw": 0.1611,
+        "detailAdded": 0.1458,
+        "bands": 0.3333
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 44,
+          "y": 40,
+          "w": 1288,
+          "h": 37
+        },
+        "build": {
+          "x": 27,
+          "y": 54,
+          "w": 1349,
+          "h": 23
+        }
+      }
+    },
+    {
+      "id": "page-title",
+      "x": 0.0262,
+      "y": 0.1003,
+      "w": 0.5741,
+      "h": 0.0547,
+      "kind": "text",
+      "score": {
+        "overall": 0.5456,
+        "structure": 0.7558,
+        "color": 0.3947,
+        "colorIntersection": 0.1138,
+        "paletteMatch": 0.546,
+        "detail": 0.1714,
+        "detailRaw": 0.3485,
+        "detailAdded": 0.3542,
+        "bands": 0.4333
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 790,
+          "h": 48
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 790,
+          "h": 48
+        }
+      }
+    },
+    {
+      "id": "manage-controls",
+      "x": 0.6003,
+      "y": 0.1003,
+      "w": 0.1003,
+      "h": 0.0547,
+      "kind": "control",
+      "score": {
+        "overall": 0.5044,
+        "structure": 0.7625,
+        "color": 0.3707,
+        "colorIntersection": 0.0833,
+        "paletteMatch": 0.5255,
+        "detail": 0.1573,
+        "detailRaw": 0.4126,
+        "detailAdded": 0.5104,
+        "bands": 0
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 39,
+          "w": 138,
+          "h": 9
+        },
+        "build": {
+          "x": 0,
+          "y": 5,
+          "w": 138,
+          "h": 43
+        }
+      }
+    },
+    {
+      "id": "bulletin-card",
+      "x": 0.6999,
+      "y": 0.1003,
+      "w": 0.2733,
+      "h": 0.5,
+      "kind": "control",
+      "score": {
+        "overall": 0.4364,
+        "structure": 0.4163,
+        "color": 0.5516,
+        "colorIntersection": 0.3353,
+        "paletteMatch": 0.6681,
+        "detail": 0.2801,
+        "detailRaw": 0.3478,
+        "detailAdded": 0.1354,
+        "bands": 0.875
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 369,
+          "h": 384
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 376,
+          "h": 384
+        }
+      }
+    },
+    {
+      "id": "chat-card",
+      "x": 0.6999,
+      "y": 0.6003,
+      "w": 0.0683,
+      "h": 0.3997,
+      "kind": "control",
+      "score": {
+        "overall": 0.3641,
+        "structure": 0.4463,
+        "color": 0.3957,
+        "colorIntersection": 0.0776,
+        "paletteMatch": 0.567,
+        "detail": 0.1237,
+        "detailRaw": 0.1654,
+        "detailAdded": 0.0833,
+        "bands": 0.4316
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 94,
+          "h": 307
+        },
+        "build": {
+          "x": 1,
+          "y": 0,
+          "w": 93,
+          "h": 300
+        }
+      }
+    },
+    {
+      "id": "cubby-card-1",
+      "x": 0.0567,
+      "y": 0.2292,
+      "w": 0.1432,
+      "h": 0.3711,
+      "kind": "control",
+      "score": {
+        "overall": 0.3577,
+        "structure": 0.2192,
+        "color": 0.5207,
+        "colorIntersection": 0.1604,
+        "paletteMatch": 0.7146,
+        "detail": 0.384,
+        "detailRaw": 0.3892,
+        "detailAdded": 0.0104,
+        "bands": 0.9586
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 197,
+          "h": 285
+        },
+        "build": {
+          "x": 55,
+          "y": 20,
+          "w": 142,
+          "h": 244
+        }
+      }
+    },
+    {
+      "id": "cubby-card-2",
+      "x": 0.2,
+      "y": 0.2,
+      "w": 0.2,
+      "h": 0.4,
+      "kind": "control",
+      "score": {
+        "overall": 0.2978,
+        "structure": 0.2628,
+        "color": 0.3492,
+        "colorIntersection": 0.2188,
+        "paletteMatch": 0.4195,
+        "detail": 0.2864,
+        "detailRaw": 0.3333,
+        "detailAdded": 0.0938,
+        "bands": 0.8929
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 275,
+          "h": 307
+        },
+        "build": {
+          "x": 0,
+          "y": 42,
+          "w": 275,
+          "h": 244
+        }
+      }
+    },
+    {
+      "id": "cubby-card-3",
+      "x": 0.3997,
+      "y": 0.2292,
+      "w": 0.1999,
+      "h": 0.3711,
+      "kind": "control",
+      "score": {
+        "overall": 0.2661,
+        "structure": 0.2409,
+        "color": 0.2926,
+        "colorIntersection": 0.1695,
+        "paletteMatch": 0.3589,
+        "detail": 0.2764,
+        "detailRaw": 0.3077,
+        "detailAdded": 0.0625,
+        "bands": 0.9143
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 275,
+          "h": 285
+        },
+        "build": {
+          "x": 0,
+          "y": 21,
+          "w": 275,
+          "h": 251
+        }
+      }
+    },
+    {
+      "id": "cubby-card-4",
+      "x": 0.6,
+      "y": 0.2,
+      "w": 0.1,
+      "h": 0.4,
+      "kind": "control",
+      "score": {
+        "overall": 0.3151,
+        "structure": 0.3148,
+        "color": 0.3574,
+        "colorIntersection": 0.2057,
+        "paletteMatch": 0.4391,
+        "detail": 0.2418,
+        "detailRaw": 0.247,
+        "detailAdded": 0.0104,
+        "bands": 0.9438
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 137,
+          "h": 307
+        },
+        "build": {
+          "x": 0,
+          "y": 56,
+          "w": 137,
+          "h": 236
+        }
+      }
+    },
+    {
+      "id": "cubby-card-5",
+      "x": 0.0567,
+      "y": 0.6003,
+      "w": 0.1432,
+      "h": 0.3997,
+      "kind": "control",
+      "score": {
+        "overall": 0.3006,
+        "structure": 0.2375,
+        "color": 0.3527,
+        "colorIntersection": 0.1471,
+        "paletteMatch": 0.4633,
+        "detail": 0.3516,
+        "detailRaw": 0.3672,
+        "detailAdded": 0.0313,
+        "bands": 0.9438
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 197,
+          "h": 307
+        },
+        "build": {
+          "x": 70,
+          "y": 1,
+          "w": 127,
+          "h": 288
+        }
+      }
+    },
+    {
+      "id": "cubby-card-6",
+      "x": 0.2,
+      "y": 0.6,
+      "w": 0.2,
+      "h": 0.4,
+      "kind": "control",
+      "score": {
+        "overall": 0.3004,
+        "structure": 0.207,
+        "color": 0.3377,
+        "colorIntersection": 0.1151,
+        "paletteMatch": 0.4575,
+        "detail": 0.4453,
+        "detailRaw": 0.4505,
+        "detailAdded": 0.0104,
+        "bands": 0.9172
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 275,
+          "h": 307
+        },
+        "build": {
+          "x": 0,
+          "y": 1,
+          "w": 275,
+          "h": 299
+        }
+      }
+    },
+    {
+      "id": "cubby-card-7",
+      "x": 0.4,
+      "y": 0.6,
+      "w": 0.2,
+      "h": 0.4,
+      "kind": "control",
+      "score": {
+        "overall": 0.2894,
+        "structure": 0.1853,
+        "color": 0.4223,
+        "colorIntersection": 0.1853,
+        "paletteMatch": 0.5499,
+        "detail": 0.2911,
+        "detailRaw": 0.3224,
+        "detailAdded": 0.0625,
+        "bands": 0.9226
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 276,
+          "h": 307
+        },
+        "build": {
+          "x": 0,
+          "y": 5,
+          "w": 276,
+          "h": 295
+        }
+      }
+    },
+    {
+      "id": "cubby-card-8",
+      "x": 0.6,
+      "y": 0.6,
+      "w": 0.1,
+      "h": 0.4,
+      "kind": "control",
+      "score": {
+        "overall": 0.2935,
+        "structure": 0.269,
+        "color": 0.3462,
+        "colorIntersection": 0.149,
+        "paletteMatch": 0.4524,
+        "detail": 0.2565,
+        "detailRaw": 0.2669,
+        "detailAdded": 0.0208,
+        "bands": 0.8489
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 137,
+          "h": 307
+        },
+        "build": {
+          "x": 0,
+          "y": 30,
+          "w": 137,
+          "h": 268
+        }
+      }
+    }
+  ],
+  "files": {
+    "sideBySide": ".impeccable/review/diff/desktop/side-by-side.png",
+    "heatmap": ".impeccable/review/diff/desktop/heatmap.png",
+    "regionFiles": [
+      ".impeccable/review/diff/desktop/regions/masthead.png",
+      ".impeccable/review/diff/desktop/regions/page-title.png",
+      ".impeccable/review/diff/desktop/regions/manage-controls.png",
+      ".impeccable/review/diff/desktop/regions/bulletin-card.png",
+      ".impeccable/review/diff/desktop/regions/chat-card.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-1.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-2.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-3.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-4.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-5.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-6.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-7.png",
+      ".impeccable/review/diff/desktop/regions/cubby-card-8.png"
+    ]
+  }
+}
