@@ -65,9 +65,9 @@ export function PortalNav() {
   return (
     <>
       {/* Desktop & Tablet Top Navigation Bar */}
-      <nav className="w-full bg-[#FAF6EE] border-b border-[#E5E0D8] px-4 sm:px-6 lg:px-8 shadow-xs felt-board">
-        <div className="mx-auto max-w-7xl flex items-center justify-between overflow-x-auto py-2 scrollbar-none">
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-max">
+      <nav className="w-full bg-[#F8F7F4] border-b border-[#E2E1DC] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl flex items-center justify-between overflow-x-auto py-1.5 scrollbar-none">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-max">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href || (
@@ -81,17 +81,17 @@ export function PortalNav() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap select-none ${
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition whitespace-nowrap select-none ${
                     isActive
-                      ? 'bg-[#1E3A5F] text-white shadow-xs ring-1 ring-[#152840]'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-white/90 border border-transparent hover:border-[#E5E0D8]'
+                      ? 'bg-[#1B365D] text-white shadow-xs font-semibold'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-[#EFEFEA]'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
+                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#C29B38]' : 'text-slate-500'}`} />
                   <span className="whitespace-nowrap">{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                      isActive ? 'bg-amber-400 text-amber-950' : 'bg-rose-600 text-white'
+                    <span className={`ml-1 px-1.5 py-0.2 rounded text-[10px] font-semibold ${
+                      isActive ? 'bg-[#0B2240] text-white border border-white/20' : 'bg-slate-200 text-slate-800'
                     }`}>
                       {item.badge}
                     </span>
@@ -101,9 +101,9 @@ export function PortalNav() {
             })}
           </div>
 
-          <div className="hidden xl:flex items-center gap-2 pl-4 border-l border-[#E5E0D8] text-[11px] text-slate-700 font-mono whitespace-nowrap">
-            <span className="inline-block h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            <span>Daine ES • District of Indang</span>
+          <div className="hidden xl:flex items-center gap-2 pl-4 border-l border-[#E2E1DC] text-[11px] text-slate-500 font-mono whitespace-nowrap">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+            <span>SchoolConnect &middot; DepEd Portal</span>
           </div>
         </div>
       </nav>

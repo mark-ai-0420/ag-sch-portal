@@ -9,12 +9,10 @@ import {
   Users, 
   ShieldAlert, 
   ArrowRight, 
-  School, 
   IdCard, 
-  Utensils, 
-  CheckCircle2,
-  MapPin
+  Utensils 
 } from 'lucide-react';
+import { schoolConfig } from '@/config/school';
 
 export default function AdminClassDetailPage() {
   const params = useParams();
@@ -29,7 +27,7 @@ export default function AdminClassDetailPage() {
       <div>
         <Link 
           href="/admin/classes"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E3A5F] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B365D] hover:text-[#0B2240] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Bumalik sa Lahat ng Seksyon</span>
@@ -37,60 +35,62 @@ export default function AdminClassDetailPage() {
       </div>
 
       {/* Class Section Manifest Banner */}
-      <div className="cubby-card p-6 bg-white border-[#E5E0D8] space-y-3 shadow-xs">
+      <div className="p-6 bg-white border border-[#E2E1DC] rounded-md space-y-3 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-900 px-3 py-0.5 rounded-full border border-purple-200">
-            Baitang {classroom.gradeLevel} • Seksyon {classroom.sectionName}
+          <span className="text-xs font-semibold uppercase tracking-wider bg-[#F8F7F4] text-[#0B2240] px-3 py-0.5 rounded border border-[#E2E1DC] tabular-nums">
+            Baitang {classroom.gradeLevel} &middot; Seksyon {classroom.sectionName}
           </span>
-          <span className="text-xs font-mono text-slate-500 font-semibold">Silid-Aralan: {classroom.roomNumber}</span>
+          <span className="text-xs text-slate-600 font-medium tabular-nums">Silid-Aralan: {classroom.roomNumber}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900">{classroom.name}</h1>
+        <h1 className="text-2xl sm:text-3xl font-semibold text-[#0B2240]">{classroom.name}</h1>
         <p className="text-xs sm:text-sm text-slate-600">
-          Gurong Tagapayo: <strong className="text-slate-900">{classroom.leadTeacherName}</strong> • {classStudents.length} Mag-aaral sa Opisyal na SF1 Talaan
+          Gurong Tagapayo: <strong className="text-slate-900 font-semibold">{classroom.leadTeacherName}</strong> &middot; <span className="tabular-nums font-semibold text-slate-900">{classStudents.length}</span> Mag-aaral sa Opisyal na SF1 Talaan
         </p>
       </div>
 
       {/* Roster List */}
-      <div className="cubby-card overflow-hidden bg-white border-[#E5E0D8] shadow-xs">
-        <div className="p-4 bg-[#FAF6EE] border-b border-[#E5E0D8] flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+      <div className="rounded-md overflow-hidden bg-white border border-[#E2E1DC] shadow-xs">
+        <div className="p-3.5 bg-[#F8F7F4] border-b border-[#E2E1DC] flex items-center justify-between">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
             Opisyal na Talaan ng mga Mag-aaral (Section Class Roster)
           </h2>
-          <span className="text-xs text-slate-500 font-mono">Daine ES • T.P. 2026–2027</span>
+          <span className="text-xs text-slate-600 font-medium tabular-nums">{schoolConfig.shortName} &middot; T.P. {schoolConfig.schoolYear}</span>
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#E2E1DC]">
           {classStudents.map((st) => (
-            <div key={st.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition text-xs">
+            <div key={st.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FBFBFA] transition text-xs">
               <div className="flex items-center gap-3.5">
                 <img
                   src={st.photoUrl}
                   alt={st.firstName}
-                  className="h-11 w-11 rounded-xl object-cover ring-1 ring-slate-200 shrink-0"
+                  className="h-11 w-11 rounded-md object-cover ring-1 ring-[#E2E1DC] shrink-0"
                 />
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-extrabold text-sm text-slate-900">{st.firstName} {st.middleName} {st.lastName}</span>
-                    <span className="font-mono text-xs font-bold text-[#1E3A5F] bg-blue-50 px-2 py-0.2 rounded border border-blue-200">
+                    <span className="font-semibold text-sm text-slate-900">{st.firstName} {st.middleName} {st.lastName}</span>
+                    <span className="tabular-nums text-xs font-semibold text-[#0B2240] bg-[#F8F7F4] px-2 py-0.5 rounded border border-[#E2E1DC]">
                       LRN: {st.lrn}
                     </span>
                   </div>
                   
-                  <div className="flex flex-wrap items-center gap-2 text-slate-500">
+                  <div className="flex flex-wrap items-center gap-2 text-slate-600">
                     <span>Kasarian: {st.gender === 'M' ? 'Lalaki' : 'Babae'}</span>
-                    <span>•</span>
-                    <span>DOB: {st.dob}</span>
+                    <span className="text-slate-300">&middot;</span>
+                    <span>DOB: <span className="tabular-nums">{st.dob}</span></span>
                     {st.is4PsBeneficiary && (
-                      <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-1.5 py-0.1 rounded border border-amber-200">
-                        4Ps
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-800 bg-[#F8F7F4] px-2 py-0.5 rounded border border-[#E2E1DC]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-600"></span>
+                        <span>4Ps</span>
                       </span>
                     )}
                     {st.isFeedingProgramBeneficiary && (
-                      <span className="text-[10px] font-bold text-emerald-900 bg-emerald-100 px-1.5 py-0.1 rounded border border-emerald-200">
-                        SBFP
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-800 bg-[#F8F7F4] px-2 py-0.5 rounded border border-[#E2E1DC]">
+                        <Utensils className="h-3 w-3 text-[#0B2240]" />
+                        <span>SBFP</span>
                       </span>
                     )}
-                    <span className="text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.1 rounded">
+                    <span className="text-[11px] text-slate-700 bg-[#F8F7F4] px-2 py-0.5 rounded border border-[#E2E1DC] font-medium">
                       {st.nutritionalStatus}
                     </span>
                   </div>
@@ -99,14 +99,14 @@ export default function AdminClassDetailPage() {
 
               <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
                 {st.allergies && st.allergies !== 'None' && (
-                  <span className="inline-flex items-center gap-1 font-bold text-rose-800 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">
-                    <ShieldAlert className="h-3 w-3 text-rose-600" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8A1C2B] bg-[#F8F7F4] border border-[#E2E1DC] px-2.5 py-1 rounded">
+                    <ShieldAlert className="h-3 w-3 text-[#8A1C2B]" />
                     <span>{st.allergies}</span>
                   </span>
                 )}
                 <Link
                   href={`/admin/students/${st.id}`}
-                  className="font-bold text-[#1E3A5F] hover:underline flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0B2240] hover:bg-[#1B365D] text-white px-3.5 py-2 text-xs font-semibold transition shadow-xs"
                 >
                   <span>SF1 File</span>
                   <ArrowRight className="h-3.5 w-3.5" />

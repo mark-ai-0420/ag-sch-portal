@@ -871,7 +871,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
   {
     id: 'ann-1',
     title: 'Pambansang Buwan ng Pagbasa at Araw ng Pagbasa Kickoff',
-    content: 'Ang Daine Elementary School ay magsasagawa ng Pambansang Buwan ng Pagbasa. Inaanyayahan ang lahat ng magulang na lumahok sa "Drop Everything and Read" (DEAR) session tuwing 1:00 PM.',
+    content: 'Ang paaralan ay magsasagawa ng Pambansang Buwan ng Pagbasa. Inaanyayahan ang lahat ng magulang na lumahok sa "Drop Everything and Read" (DEAR) session tuwing 1:00 PM.',
     priority: 'pinned',
     audience: 'school_wide',
     authorName: 'Dr. Roberto Rivera, EdD',
@@ -903,7 +903,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
   {
     id: 'ann-4',
     title: 'General PTA Assembly & Induction of Homeroom Officers',
-    content: 'Inaanyayahan ang lahat ng mga magulang at guro sa gaganaping Taunang General PTA Assembly sa Daine Covered Court ngayong darating na Biyernes, 2:00 PM.',
+    content: 'Inaanyayahan ang lahat ng mga magulang at guro sa gaganaping Taunang General PTA Assembly sa School Covered Court ngayong darating na Biyernes, 2:00 PM.',
     priority: 'normal',
     audience: 'school_wide',
     authorName: 'G. David Miller',
@@ -956,7 +956,7 @@ export const INITIAL_MESSAGES: Message[] = [
     senderId: 'prof-teacher-santos',
     senderName: 'Gng. Maria Elena Santos',
     senderRole: 'teacher',
-    content: 'Magandang umaga rin po Gng. Sarah! Ang assembly po natin sa Daine ES Quadrangle ay ganap na 5:30 AM para sa roll-call at inspection, at ang alis ng bus ay 6:00 AM sakto. Pakidala na rin po ang official consent form slip.',
+    content: 'Magandang umaga rin po Gng. Sarah! Ang assembly po natin sa School Quadrangle ay ganap na 5:30 AM para sa roll-call at inspection, at ang alis ng bus ay 6:00 AM sakto. Pakidala na rin po ang official consent form slip.',
     sentDuringQuietHours: false,
     createdAt: '2026-09-18 07:45 AM'
   },

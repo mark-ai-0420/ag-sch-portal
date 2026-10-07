@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function GlobalLoading() {
   return (
-    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Ikinakarga ang Daine Portal...">
+    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Ikinakarga ang SchoolConnect Portal...">
       
       {/* Top Header Controls Bar Skeleton */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
@@ -33,19 +33,14 @@ export default function GlobalLoading() {
         ))}
       </div>
 
-      {/* Tactile Pocket Chart Felt Board Container Skeleton */}
-      <div className="cubby-card bg-white border border-[#E5E0D8] overflow-hidden shadow-xs">
+      {/* Pocket Chart Container Skeleton */}
+      <div className="cubby-card bg-white border border-[#E2E1DC] overflow-hidden shadow-xs rounded-2xl">
         
-        {/* Warm Oak Top Trim */}
-        <div className="h-2 w-full wood-trim" />
-
         {/* Pocket Chart Felt Banner */}
-        <div className="p-4 bg-[#FAF6EE] border-b border-[#E5E0D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="p-4 bg-[#F8F7F4] border-b border-[#E2E1DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="brass-plaque inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-wider uppercase">
-              <span className="brass-rivet" />
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-wide bg-[#F2F1ED] text-[#1B365D] border border-[#E2E1DC]">
               <span>POCKET CHART SKELETON</span>
-              <span className="brass-rivet" />
             </span>
             <div className="h-4 w-48 bg-slate-200 rounded" />
           </div>

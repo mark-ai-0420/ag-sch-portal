@@ -118,24 +118,24 @@ export default function TeacherGradebookPage() {
             </span>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Opisyal na talaan ng marka para kay <strong>{currentProfile.fullName}</strong>. Ayon sa DepEd Order No. 8, s. 2015 (Passing mark: 75, Scale: 60–100).
+            Opisyal na talaan ng marka para kay <strong>{currentProfile.fullName}</strong>. Ayon sa DepEd Order No. 8, s. 2015 (Passing mark: 75, Scale: 60-100).
           </p>
         </div>
 
         {/* Term & Export Actions */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Kuwarter:</span>
-            <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+            <span className="text-xs font-semibold text-slate-600">Kuwarter:</span>
+            <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-hidden text-xs shadow-2xs" role="tablist">
               {(['Q1', 'Q2', 'Q3', 'Q4'] as const).map((q) => (
                 <button
                   key={q}
                   type="button"
                   onClick={() => setActiveQuarter(q)}
-                  className={`min-h-[36px] px-3.5 py-1.5 rounded-lg transition ${
+                  className={`min-h-[34px] px-3.5 py-1.5 transition ${
                     activeQuarter === q 
-                      ? 'bg-[#2E5B88] text-white shadow-xs' 
-                      : 'text-slate-700 hover:text-slate-900'
+                      ? 'bg-[#0B2240] text-white font-semibold' 
+                      : 'text-slate-700 hover:bg-[#F8F7F4]'
                   }`}
                 >
                   {q}
@@ -147,96 +147,106 @@ export default function TeacherGradebookPage() {
           <button
             type="button"
             onClick={() => toast.success('Na-export ang opisyal na DepEd E-Class Record (Form 137 / Form 138 Sheet)!')}
-            className="flex items-center gap-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 text-xs font-semibold transition shadow-xs"
+            className="flex items-center gap-1.5 rounded-xl bg-[#0B2240] hover:bg-[#1B365D] text-white px-4 py-2 text-xs font-semibold transition shadow-xs"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 text-[#C29B38]" />
             <span>Export E-Class Record</span>
           </button>
         </div>
       </div>
 
-      {/* DepEd Statutory Grading Scale & Descriptors Legend: Clean High-Contrast Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-        <div className="p-3 rounded-xl border border-emerald-300 bg-emerald-50/70 shadow-2xs">
-          <div className="font-bold text-emerald-950 flex items-center justify-between">
-            <span>90 – 100</span>
-            <span className="text-[10px] uppercase font-black bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded border border-emerald-400">O</span>
-          </div>
-          <p className="text-[11px] font-bold text-emerald-900 mt-1">Outstanding</p>
-          <p className="text-[10px] text-emerald-800">Napakahusay</p>
+      {/* DepEd Statutory Grading Scale & Descriptors Legend: Sleek Consolidated Institutional Reference Bar */}
+      <div className="bg-[#F8F7F4] border border-[#E2E1DC] rounded-md p-3 text-xs shadow-2xs">
+        <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#E2E1DC]">
+          <span className="font-bold text-[#0B2240] uppercase tracking-wider text-[11px]">
+            DepEd Order No. 8, s. 2015 Grading Scale & Descriptors
+          </span>
+          <span className="text-[10px] text-slate-500">Passing Grade: 75</span>
         </div>
-
-        <div className="p-3 rounded-xl border border-blue-300 bg-blue-50/70 shadow-2xs">
-          <div className="font-bold text-blue-950 flex items-center justify-between">
-            <span>85 – 89</span>
-            <span className="text-[10px] uppercase font-black bg-blue-200 text-blue-950 px-1.5 py-0.5 rounded border border-blue-400">VS</span>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div className="bg-white border border-[#E2E1DC] rounded-md p-2">
+            <div className="font-semibold text-slate-900 flex items-center justify-between">
+              <span className="tabular-nums">90 - 100</span>
+              <span className="text-[10px] font-bold text-[#0B2240] bg-[#EBF3FA] border border-[#BFD5EA] px-1.5 py-0.2 rounded">O</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-800 mt-0.5">Outstanding</p>
+            <p className="text-[10px] text-slate-500">Napakahusay</p>
           </div>
-          <p className="text-[11px] font-bold text-blue-900 mt-1">Very Satisfactory</p>
-          <p className="text-[10px] text-blue-800">Lubhang Kasiya-siya</p>
-        </div>
 
-        <div className="p-3 rounded-xl border border-teal-300 bg-teal-50/70 shadow-2xs">
-          <div className="font-bold text-teal-950 flex items-center justify-between">
-            <span>80 – 84</span>
-            <span className="text-[10px] uppercase font-black bg-teal-200 text-teal-950 px-1.5 py-0.5 rounded border border-teal-400">S</span>
+          <div className="bg-white border border-[#E2E1DC] rounded-md p-2">
+            <div className="font-semibold text-slate-900 flex items-center justify-between">
+              <span className="tabular-nums">85 - 89</span>
+              <span className="text-[10px] font-bold text-[#0B2240] bg-[#EBF3FA] border border-[#BFD5EA] px-1.5 py-0.2 rounded">VS</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-800 mt-0.5">Very Satisfactory</p>
+            <p className="text-[10px] text-slate-500">Lubhang Kasiya-siya</p>
           </div>
-          <p className="text-[11px] font-bold text-teal-900 mt-1">Satisfactory</p>
-          <p className="text-[10px] text-teal-800">Kasiya-siya</p>
-        </div>
 
-        <div className="p-3 rounded-xl border border-amber-300 bg-amber-50/70 shadow-2xs">
-          <div className="font-bold text-amber-950 flex items-center justify-between">
-            <span>75 – 79</span>
-            <span className="text-[10px] uppercase font-black bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded border border-amber-400">FS</span>
+          <div className="bg-white border border-[#E2E1DC] rounded-md p-2">
+            <div className="font-semibold text-slate-900 flex items-center justify-between">
+              <span className="tabular-nums">80 - 84</span>
+              <span className="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-300 px-1.5 py-0.2 rounded">S</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-800 mt-0.5">Satisfactory</p>
+            <p className="text-[10px] text-slate-500">Kasiya-siya</p>
           </div>
-          <p className="text-[11px] font-bold text-amber-900 mt-1">Fairly Satisfactory</p>
-          <p className="text-[10px] text-amber-800">Katamtaman (Passing)</p>
-        </div>
 
-        <div className="col-span-2 sm:col-span-1 p-3 rounded-xl border border-rose-300 bg-rose-50/70 shadow-2xs">
-          <div className="font-bold text-rose-950 flex items-center justify-between">
-            <span>Below 75</span>
-            <span className="text-[10px] uppercase font-black bg-rose-200 text-rose-950 px-1.5 py-0.5 rounded border border-rose-400">DNME</span>
+          <div className="bg-white border border-[#E2E1DC] rounded-md p-2">
+            <div className="font-semibold text-slate-900 flex items-center justify-between">
+              <span className="tabular-nums">75 - 79</span>
+              <span className="text-[10px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded">FS</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-800 mt-0.5">Fairly Satisfactory</p>
+            <p className="text-[10px] text-slate-500">Katamtaman</p>
           </div>
-          <p className="text-[11px] font-bold text-rose-900 mt-1">Did Not Meet</p>
-          <p className="text-[10px] text-rose-800">Nangangailangan ng Gabay</p>
+
+          <div className="col-span-2 sm:col-span-1 bg-white border border-[#E2E1DC] rounded-md p-2">
+            <div className="font-semibold text-slate-900 flex items-center justify-between">
+              <span className="tabular-nums">Below 75</span>
+              <span className="text-[10px] font-bold text-rose-900 bg-rose-50 border border-rose-200 px-1.5 py-0.2 rounded">DNME</span>
+            </div>
+            <p className="text-[11px] font-medium text-slate-800 mt-0.5">Did Not Meet</p>
+            <p className="text-[10px] text-slate-500">Nangangailangan ng Gabay</p>
+          </div>
         </div>
       </div>
 
-      {/* Learning Area Subject Domain Filter Tabs: Clear with Comfortable Spacing */}
+      {/* Learning Area Subject Domain Filter Tabs: Unified Segmented Control */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-        <span className="text-xs font-semibold text-slate-500 mr-1 shrink-0">Asignatura:</span>
-        {subjects.map((sub) => (
-          <button
-            key={sub}
-            type="button"
-            onClick={() => setActiveDomain(sub)}
-            className={`min-h-[38px] px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors shadow-2xs ${
-              activeDomain === sub 
-                ? 'bg-[#2E5B88] text-white shadow-xs' 
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
-            }`}
-          >
-            {sub}
-          </button>
-        ))}
+        <span className="text-xs font-semibold text-slate-600 mr-1 shrink-0">Asignatura:</span>
+        <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-x-auto shadow-2xs" role="tablist">
+          {subjects.map((sub) => (
+            <button
+              key={sub}
+              type="button"
+              onClick={() => setActiveDomain(sub)}
+              className={`min-h-[36px] px-3.5 py-1.5 text-xs whitespace-nowrap transition ${
+                activeDomain === sub 
+                  ? 'bg-[#0B2240] text-white font-semibold' 
+                  : 'text-slate-700 hover:bg-[#F8F7F4]'
+              }`}
+            >
+              {sub}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* E-Class Record Table: Generous Row Height (py-4.5) & High-Contrast Badges */}
-      <div className="cubby-card overflow-hidden bg-white border-[#E5E0D8]">
+      {/* E-Class Record Table: Clean Institutional Data Table */}
+      <div className="overflow-hidden bg-white border border-[#E2E1DC] rounded-md shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#FAF6EE] border-b border-[#E5E0D8] text-slate-700">
-                <th className="p-4 sm:py-4.5 font-bold uppercase tracking-wider min-w-[240px]">
+              <tr className="bg-[#F8F7F4] border-b border-[#E2E1DC] text-slate-700">
+                <th className="p-3.5 sm:py-4 font-bold uppercase tracking-wider min-w-[240px] text-[#0B2240]">
                   Pangalan ng Mag-aaral / LRN
                 </th>
-                <th className="p-4 sm:py-4.5 font-bold min-w-[140px] border-l border-[#E5E0D8] text-center">
+                <th className="p-3.5 sm:py-4 font-bold min-w-[130px] border-l border-[#E2E1DC] text-center text-[#0B2240]">
                   Core Values
                 </th>
                 {filteredStandards.map((std) => (
-                  <th key={std.id} className="p-4 sm:py-4.5 font-bold min-w-[180px] border-l border-[#E5E0D8]">
-                    <div className="text-[10px] font-mono font-bold text-[#2E5B88] uppercase">{std.code}</div>
+                  <th key={std.id} className="p-3.5 sm:py-4 font-bold min-w-[180px] border-l border-[#E2E1DC]">
+                    <div className="text-[10px] font-mono font-bold text-[#0B2240] uppercase">{std.code}</div>
                     <div className="font-semibold text-slate-900 truncate" title={std.description}>
                       {std.subject} • {std.title}
                     </div>
@@ -244,29 +254,29 @@ export default function TeacherGradebookPage() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#E2E1DC]">
               {roomStudents.map((student) => {
                 const cv = coreValueEvaluations.find(c => c.studentId === student.id && c.quarter === activeQuarter);
 
                 return (
-                  <tr key={student.id} className="hover:bg-[#FAF6EE]/40 transition">
+                  <tr key={student.id} className="hover:bg-[#FBFBFA] transition">
                     
                     {/* Student Column with LRN plaque */}
-                    <td className="p-4 sm:py-4.5 font-semibold text-slate-900">
+                    <td className="p-3.5 sm:py-4 font-semibold text-slate-900">
                       <div className="flex items-center gap-3">
                         <img
                           src={student.photoUrl}
                           alt={student.firstName}
-                          className="h-10 w-10 rounded-xl object-cover ring-1 ring-slate-200 shrink-0"
+                          className="h-10 w-10 rounded-md object-cover ring-1 ring-slate-200 shrink-0"
                         />
                         <div>
                           <Link 
                             href={`/admin/students/${student.id}`}
-                            className="font-bold text-slate-900 hover:text-[#2E5B88] hover:underline"
+                            className="font-bold text-slate-900 hover:text-[#0B2240] hover:underline"
                           >
                             {student.lastName}, {student.firstName}
                           </Link>
-                          <div className="mt-0.5 inline-block rounded bg-[#F2EDE4] border border-[#D5CEBF] px-1.5 py-0.2 text-[10px] font-mono font-bold text-slate-700">
+                          <div className="mt-0.5 inline-block rounded bg-[#F8F7F4] border border-[#E2E1DC] px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-700 tabular-nums">
                             LRN {student.lrn}
                           </div>
                         </div>
@@ -274,24 +284,24 @@ export default function TeacherGradebookPage() {
                     </td>
 
                     {/* Core Values Evaluation Button & Quick Summary */}
-                    <td className="p-4 sm:py-4.5 border-l border-slate-100 text-center align-middle">
+                    <td className="p-3.5 sm:py-4 border-l border-[#E2E1DC] text-center align-middle">
                       <button
                         type="button"
                         onClick={() => handleOpenCoreValues(student.id)}
-                        className="inline-flex flex-col items-center justify-center gap-1 min-h-[44px] rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 px-3 py-1.5 transition text-amber-950 shadow-2xs"
+                        className="inline-flex flex-col items-center justify-center gap-0.5 border border-[#D6D3CB] bg-white hover:bg-[#F8F7F4] text-slate-800 text-xs px-2.5 py-1.5 rounded-md transition shadow-2xs"
                         title="I-evaluate ang DepEd Core Values (Maka-Diyos, Makatao, Makakalikasan, Makabansa)"
                       >
-                        <div className="flex items-center gap-1 text-[11px] font-bold">
-                          <Heart className="h-3 w-3 text-rose-600 fill-rose-600" />
+                        <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-800">
+                          <Heart className="h-3 w-3 text-slate-600" />
                           <span>Core Values</span>
                         </div>
-                        <div className="text-[10px] font-mono font-bold text-amber-900">
-                          {cv ? `${cv.makaDiyos} • ${cv.makatao} • ${cv.makakalikasan} • ${cv.makabansa}` : 'I-rate'}
+                        <div className="text-[10px] font-mono font-medium text-slate-600 tabular-nums">
+                          {cv ? `${cv.makaDiyos} · ${cv.makatao} · ${cv.makakalikasan} · ${cv.makabansa}` : 'I-rate'}
                         </div>
                       </button>
                     </td>
 
-                    {/* Standard Grade Cells with Numerical Input & High-Contrast Badges */}
+                    {/* Standard Grade Cells with Numerical Input & Badges */}
                     {filteredStandards.map((std) => {
                       const grade = studentGrades.find(
                         g => g.studentId === student.id && g.standardId === std.id && g.quarter === activeQuarter
@@ -303,15 +313,15 @@ export default function TeacherGradebookPage() {
                       const inputValue = inputScores[key] ?? currentScore.toString();
 
                       const badgeColor = 
-                        code === 'O' ? 'bg-emerald-100 text-emerald-950 font-black border-emerald-300' :
-                        code === 'VS' ? 'bg-blue-100 text-blue-950 font-black border-blue-300' :
-                        code === 'S' ? 'bg-teal-100 text-teal-950 font-black border-teal-300' :
-                        code === 'FS' ? 'bg-amber-100 text-amber-950 font-black border-amber-300' :
-                        'bg-rose-100 text-rose-950 font-black border-rose-300';
+                        code === 'O' ? 'bg-[#EBF3FA] text-[#0B2240] font-bold border-[#BFD5EA]' :
+                        code === 'VS' ? 'bg-[#EBF3FA] text-[#0B2240] font-bold border-[#BFD5EA]' :
+                        code === 'S' ? 'bg-slate-100 text-slate-800 font-bold border-slate-300' :
+                        code === 'FS' ? 'bg-amber-50 text-amber-900 font-bold border-amber-200' :
+                        'bg-rose-50 text-rose-900 font-bold border-rose-200';
 
                       return (
-                        <td key={std.id} className="p-4 sm:py-4.5 border-l border-slate-100 align-top">
-                          <div className="space-y-2">
+                        <td key={std.id} className="p-3.5 sm:py-4 border-l border-[#E2E1DC] align-top">
+                          <div className="space-y-1.5">
                             
                             {/* Numerical Grade Input Box & High-Contrast Automated Descriptor Badge */}
                             <div className="flex items-center gap-2">
@@ -327,13 +337,13 @@ export default function TeacherGradebookPage() {
                                     handleScoreBlurOrEnter(student.id, std.id, (e.target as HTMLInputElement).value);
                                   }
                                 }}
-                                className="h-9 w-14 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-center text-slate-900 focus:border-[#2E5B88] focus:ring-2 focus:ring-[#2E5B88]/20 outline-none"
+                                className="h-8 w-14 rounded-md border border-[#D6D3CB] bg-white px-2 py-1 text-xs font-semibold text-center text-slate-900 tabular-nums focus:border-[#0B2240] focus:ring-1 focus:ring-[#0B2240] outline-none"
                               />
 
-                              {/* Automated Descriptor Code Badge with High Contrast */}
+                              {/* Automated Descriptor Code Badge */}
                               <span 
                                 title={`${descriptor} (${currentScore}%)`}
-                                className={`text-[10px] font-black uppercase px-2 py-1 rounded border shadow-2xs ${badgeColor}`}
+                                className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border shadow-2xs tabular-nums ${badgeColor}`}
                               >
                                 {code}
                               </span>
@@ -347,14 +357,14 @@ export default function TeacherGradebookPage() {
                                     value={remarkDrafts[key] ?? grade?.developmentalRemarks ?? ''}
                                     onChange={(e) => setRemarkDrafts({ ...remarkDrafts, [key]: e.target.value })}
                                     placeholder="Puna sa pagkatuto..."
-                                    className="w-full text-[11px] p-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-[#2E5B88]"
+                                    className="w-full text-[11px] p-2 rounded-md border border-slate-300 focus:outline-none focus:ring-1 focus:ring-[#0B2240]"
                                     rows={2}
                                   />
                                   <div className="flex justify-end gap-1">
                                     <button
                                       type="button"
                                       onClick={() => handleSaveRemark(student.id, std.id)}
-                                      className="bg-[#2E5B88] text-white text-[10px] font-bold px-2.5 py-1 rounded hover:bg-[#244b70]"
+                                      className="bg-[#0B2240] text-white text-[10px] font-semibold px-2.5 py-1 rounded-md hover:bg-[#1B365D]"
                                     >
                                       I-save
                                     </button>
@@ -364,7 +374,7 @@ export default function TeacherGradebookPage() {
                                 <button
                                   type="button"
                                   onClick={() => setEditingRemarkKey(key)}
-                                  className="text-[10px] text-slate-500 hover:text-[#2E5B88] flex items-center gap-1 max-w-[160px] truncate"
+                                  className="text-[10px] text-slate-500 hover:text-[#0B2240] flex items-center gap-1 max-w-[160px] truncate"
                                 >
                                   <FileText className="h-3 w-3 shrink-0" />
                                   <span className="truncate">
@@ -387,9 +397,9 @@ export default function TeacherGradebookPage() {
         </div>
 
         {/* Table Footer Helper */}
-        <div className="p-4 bg-[#FAF6EE] border-t border-[#E5E0D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+        <div className="p-4 bg-[#F8F7F4] border-t border-[#E2E1DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
           <div className="flex items-center gap-1.5">
-            <Info className="h-4 w-4 text-[#2E5B88] shrink-0" />
+            <Info className="h-4 w-4 text-[#0B2240] shrink-0" />
             <span>Pindutin ang Enter o mag-click sa labas ng kahon upang awtomatikong mai-save ang numerical grade.</span>
           </div>
           <span className="font-semibold text-slate-700">12 Mag-aaral na nakatala sa E-Class Record</span>
@@ -402,30 +412,30 @@ export default function TeacherGradebookPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
             
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-start justify-between border-b border-[#E2E1DC] pb-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-rose-600 fill-rose-600" />
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <Heart className="h-5 w-5 text-[#0B2240]" />
+                  <h3 className="text-lg font-bold text-[#0B2240]">
                     DepEd Core Values Assessment ({activeQuarter})
                   </h3>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Mag-aaral: <strong>{selectedStudentObj.firstName} {selectedStudentObj.lastName}</strong> • LRN {selectedStudentObj.lrn}
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Mag-aaral: <strong>{selectedStudentObj.firstName} {selectedStudentObj.lastName}</strong> • LRN <span className="tabular-nums">{selectedStudentObj.lrn}</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedStudentForCV(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Scale Legend */}
-            <div className="bg-[#FAF6EE] p-3 rounded-xl border border-[#E5E0D8] text-[11px] text-slate-700 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold">Marking Legend:</span>
+            <div className="bg-[#F8F7F4] p-3 rounded-md border border-[#E2E1DC] text-[11px] text-slate-700 flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-[#0B2240]">Marking Legend:</span>
               <span><strong>AO</strong> - Palaging Ginagawa</span>
               <span><strong>SO</strong> - Madalas</span>
               <span><strong>RO</strong> - Bihira</span>
@@ -433,21 +443,21 @@ export default function TeacherGradebookPage() {
             </div>
 
             {/* 4 Core Values Fields */}
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               
               {/* Maka-Diyos */}
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-md border border-[#E2E1DC] bg-[#F8F7F4]/60">
                 <div>
-                  <div className="font-bold text-xs text-slate-900">1. Maka-Diyos</div>
-                  <div className="text-[10px] text-slate-500">Pagpapahayag ng pananampalataya, pagdarasal, at pagiging tapat.</div>
+                  <div className="font-bold text-xs text-[#0B2240]">1. Maka-Diyos</div>
+                  <div className="text-[10px] text-slate-600">Pagpapahayag ng pananampalataya, pagdarasal, at pagiging tapat.</div>
                 </div>
-                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold shrink-0">
+                <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-hidden text-xs shrink-0 shadow-2xs">
                   {(['AO', 'SO', 'RO', 'NO'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setCvMakaDiyos(m)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded transition ${cvMakaDiyos === m ? 'bg-[#2E5B88] text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+                      className={`min-h-[32px] px-2.5 py-1 transition ${cvMakaDiyos === m ? 'bg-[#0B2240] text-white font-semibold' : 'text-slate-700 hover:bg-[#F8F7F4]'}`}
                     >
                       {m}
                     </button>
@@ -456,18 +466,18 @@ export default function TeacherGradebookPage() {
               </div>
 
               {/* Makatao */}
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-md border border-[#E2E1DC] bg-[#F8F7F4]/60">
                 <div>
-                  <div className="font-bold text-xs text-slate-900">2. Makatao</div>
-                  <div className="text-[10px] text-slate-500">Paggalang sa kapwa, pagiging sensitibo, at pagiging bukas-palad.</div>
+                  <div className="font-bold text-xs text-[#0B2240]">2. Makatao</div>
+                  <div className="text-[10px] text-slate-600">Paggalang sa kapwa, pagiging sensitibo, at pagiging bukas-palad.</div>
                 </div>
-                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold shrink-0">
+                <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-hidden text-xs shrink-0 shadow-2xs">
                   {(['AO', 'SO', 'RO', 'NO'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setCvMakatao(m)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded transition ${cvMakatao === m ? 'bg-[#2E5B88] text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+                      className={`min-h-[32px] px-2.5 py-1 transition ${cvMakatao === m ? 'bg-[#0B2240] text-white font-semibold' : 'text-slate-700 hover:bg-[#F8F7F4]'}`}
                     >
                       {m}
                     </button>
@@ -476,18 +486,18 @@ export default function TeacherGradebookPage() {
               </div>
 
               {/* Makakalikasan */}
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-md border border-[#E2E1DC] bg-[#F8F7F4]/60">
                 <div>
-                  <div className="font-bold text-xs text-slate-900">3. Makakalikasan</div>
-                  <div className="text-[10px] text-slate-500">Pangangalaga sa kalinisan ng paaralan at pagtatanim (Gulayan).</div>
+                  <div className="font-bold text-xs text-[#0B2240]">3. Makakalikasan</div>
+                  <div className="text-[10px] text-slate-600">Pangangalaga sa kalinisan ng paaralan at pagtatanim (Gulayan).</div>
                 </div>
-                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold shrink-0">
+                <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-hidden text-xs shrink-0 shadow-2xs">
                   {(['AO', 'SO', 'RO', 'NO'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setCvMakakalikasan(m)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded transition ${cvMakakalikasan === m ? 'bg-[#2E5B88] text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+                      className={`min-h-[32px] px-2.5 py-1 transition ${cvMakakalikasan === m ? 'bg-[#0B2240] text-white font-semibold' : 'text-slate-700 hover:bg-[#F8F7F4]'}`}
                     >
                       {m}
                     </button>
@@ -496,18 +506,18 @@ export default function TeacherGradebookPage() {
               </div>
 
               {/* Makabansa */}
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-md border border-[#E2E1DC] bg-[#F8F7F4]/60">
                 <div>
-                  <div className="font-bold text-xs text-slate-900">4. Makabansa</div>
-                  <div className="text-[10px] text-slate-500">Paggalang sa watawat at pagpapakita ng pagmamalaki sa kulturang Pilipino.</div>
+                  <div className="font-bold text-xs text-[#0B2240]">4. Makabansa</div>
+                  <div className="text-[10px] text-slate-600">Paggalang sa watawat at pagpapakita ng pagmamalaki sa kulturang Pilipino.</div>
                 </div>
-                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold shrink-0">
+                <div className="inline-flex rounded-md border border-[#D6D3CB] bg-white divide-x divide-[#D6D3CB] overflow-hidden text-xs shrink-0 shadow-2xs">
                   {(['AO', 'SO', 'RO', 'NO'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setCvMakabansa(m)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded transition ${cvMakabansa === m ? 'bg-[#2E5B88] text-white' : 'text-slate-700 hover:bg-slate-100'}`}
+                      className={`min-h-[32px] px-2.5 py-1 transition ${cvMakabansa === m ? 'bg-[#0B2240] text-white font-semibold' : 'text-slate-700 hover:bg-[#F8F7F4]'}`}
                     >
                       {m}
                     </button>
@@ -525,25 +535,25 @@ export default function TeacherGradebookPage() {
                   onChange={(e) => setCvRemarks(e.target.value)}
                   rows={2}
                   placeholder="Hal. Laging nangunguna sa pagdarasal at marunong magtapon sa tamang basurahan..."
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-1 focus:ring-[#2E5B88]"
+                  className="w-full text-xs p-2.5 rounded-md border border-slate-300 focus:outline-none focus:ring-1 focus:ring-[#0B2240]"
                 />
               </div>
 
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E2E1DC]">
               <button
                 type="button"
                 onClick={() => setSelectedStudentForCV(null)}
-                className="rounded-xl border border-slate-300 hover:bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 transition"
+                className="rounded-md border border-[#D6D3CB] bg-white hover:bg-[#F8F7F4] px-4 py-2 text-xs font-semibold text-slate-700 transition"
               >
                 Kanselahin
               </button>
               <button
                 type="button"
                 onClick={handleSaveCoreValues}
-                className="flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-semibold transition shadow-xs"
+                className="flex items-center gap-1.5 rounded-md bg-[#0B2240] hover:bg-[#1B365D] text-white px-4 py-2 text-xs font-semibold transition shadow-xs"
               >
                 <Check className="h-4 w-4" />
                 <span>I-save ang Core Values</span>

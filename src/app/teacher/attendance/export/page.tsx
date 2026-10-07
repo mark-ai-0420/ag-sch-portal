@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Info
 } from 'lucide-react';
+import { schoolConfig } from '@/config/school';
 
 export default function SF2AttendanceExportPage() {
   const { students, attendanceRecords, classrooms, currentProfile } = usePortal();
@@ -162,12 +163,12 @@ export default function SF2AttendanceExportPage() {
     <div className="space-y-6 max-w-7xl mx-auto py-2 px-2 sm:px-4">
       
       {/* Screen Controls Header (Hidden during Print) */}
-      <div className="no-print bg-white rounded-2xl border border-[#E5E0D8] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="no-print bg-white rounded-2xl border border-[#E2E1DC] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Link
               href="/teacher/attendance"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E5B88] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B365D] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Bumalik sa Daily Muster</span>
@@ -179,7 +180,7 @@ export default function SF2AttendanceExportPage() {
             <span>School Form 2 (SF2) Daily Attendance Printable Export</span>
           </h1>
           <p className="text-xs text-slate-600">
-            Alinsunod sa DepEd Order No. 4, s. 2014 & DO 37, s. 2022 • Daine Elementary School (School ID: 107985)
+            Alinsunod sa DepEd Order No. 4, s. 2014 & DO 37, s. 2022 &middot; {schoolConfig.schoolName} (School ID: {schoolConfig.schoolId})
           </p>
         </div>
 
@@ -187,17 +188,17 @@ export default function SF2AttendanceExportPage() {
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#2E5B88] hover:bg-[#244b70] text-white px-5 py-2.5 text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#0B2240] hover:bg-[#1B365D] text-white px-5 py-2.5 text-xs font-semibold transition shadow-xs cursor-pointer min-h-[44px]"
           >
-            <Printer className="h-4 w-4 text-amber-300" />
+            <Printer className="h-4 w-4 text-[#C29B38]" />
             <span>I-print ang SF2 (A4 / PDF)</span>
           </button>
         </div>
       </div>
 
       {/* Screen Print Guidance Alert (Hidden during Print) */}
-      <div className="no-print rounded-xl bg-[#FAF6EE] border border-[#E5E0D8] p-3 text-xs text-slate-700 flex items-start gap-2.5 shadow-2xs">
-        <Info className="h-4 w-4 text-[#2E5B88] shrink-0 mt-0.5" />
+      <div className="no-print rounded-xl bg-[#F8F7F4] border border-[#E2E1DC] p-3 text-xs text-slate-700 flex items-start gap-2.5 shadow-2xs">
+        <Info className="h-4 w-4 text-[#1B365D] shrink-0 mt-0.5" />
         <div className="leading-relaxed">
           <strong>Gabay sa Pag-print:</strong> Ang layout na ito ay kinalibrate para sa <strong>A4 Landscape</strong>. Pindutin ang <em>I-print ang SF2</em> sa itaas at piliin ang <strong>Save as PDF</strong> o inyong opisyal na DepEd printer. Awtomatikong itinatago ang navigation bar at buttons.
         </div>
@@ -215,8 +216,8 @@ export default function SF2AttendanceExportPage() {
             </div>
             
             <div className="text-center space-y-0.5 flex-1 mx-2">
-              <p className="text-[11px] font-medium tracking-wide uppercase">Republic of the Philippines • Department of Education</p>
-              <p className="text-[10px] font-medium uppercase">Region IV-A CALABARZON • Division of Cavite • District of Indang</p>
+              <p className="text-[11px] font-medium tracking-wide uppercase">Republic of the Philippines &middot; Department of Education</p>
+              <p className="text-[10px] font-medium uppercase">{schoolConfig.region} &middot; {schoolConfig.division} &middot; {schoolConfig.district}</p>
               <h2 className="text-base sm:text-lg font-extrabold uppercase tracking-tight text-black">
                 School Form 2 (SF2) Daily Attendance Report of Learners
               </h2>
@@ -226,8 +227,8 @@ export default function SF2AttendanceExportPage() {
             </div>
 
             {/* School Logo Symbol */}
-            <div className="h-14 w-14 rounded-full border border-black flex items-center justify-center text-[9px] font-bold text-center leading-tight">
-              DAINE<br/>107985
+            <div className="h-14 w-14 rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-center leading-tight">
+              {schoolConfig.shortName.substring(0, 5).toUpperCase()}<br/>{schoolConfig.schoolId}
             </div>
           </div>
 
@@ -235,19 +236,19 @@ export default function SF2AttendanceExportPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[10px] text-left border-t border-black mt-2 font-mono">
             <div>
               <span className="font-sans font-bold">School Name: </span>
-              <span className="font-bold">DAINE ELEMENTARY SCHOOL</span>
+              <span className="font-bold">{schoolConfig.schoolName.toUpperCase()}</span>
             </div>
             <div>
               <span className="font-sans font-bold">School ID: </span>
-              <span className="font-bold">107985</span>
+              <span className="font-bold">{schoolConfig.schoolId}</span>
             </div>
             <div>
               <span className="font-sans font-bold">District: </span>
-              <span>INDANG</span>
+              <span>{schoolConfig.district.replace(/^District of /i, '').toUpperCase()}</span>
             </div>
             <div>
               <span className="font-sans font-bold">Division: </span>
-              <span>CAVITE</span>
+              <span>{schoolConfig.division.replace(/^Division of /i, '').toUpperCase()}</span>
             </div>
             <div>
               <span className="font-sans font-bold">Grade Level: </span>
@@ -345,7 +346,7 @@ export default function SF2AttendanceExportPage() {
 
                     <td className="border border-black text-center font-bold">{stats.absentCount}</td>
                     <td className="border border-black text-center font-medium">{stats.tardyCount}</td>
-                    <td className="border border-black text-center font-bold text-emerald-800 print:text-black">{stats.presentCount}</td>
+                    <td className="border border-black text-center font-bold text-[#0B2240] print:text-black">{stats.presentCount}</td>
                     
                     {/* Remarks */}
                     <td className="border border-black px-1.5 py-0.5 text-[8px] leading-tight">
@@ -415,7 +416,7 @@ export default function SF2AttendanceExportPage() {
 
                     <td className="border border-black text-center font-bold">{stats.absentCount}</td>
                     <td className="border border-black text-center font-medium">{stats.tardyCount}</td>
-                    <td className="border border-black text-center font-bold text-emerald-800 print:text-black">{stats.presentCount}</td>
+                    <td className="border border-black text-center font-bold text-[#0B2240] print:text-black">{stats.presentCount}</td>
                     
                     {/* Remarks */}
                     <td className="border border-black px-1.5 py-0.5 text-[8px] leading-tight">
@@ -516,7 +517,7 @@ export default function SF2AttendanceExportPage() {
                   </td>
                   <td className="border border-black text-center font-mono">{maleADA.toFixed(2)}</td>
                   <td className="border border-black text-center font-mono">{femaleADA.toFixed(2)}</td>
-                  <td className="border border-black text-center font-bold font-mono text-emerald-900 print:text-black">{totalADA.toFixed(2)}</td>
+                  <td className="border border-black text-center font-bold font-mono text-[#0B2240] print:text-black">{totalADA.toFixed(2)}</td>
                 </tr>
                 <tr className="bg-slate-100 font-extrabold">
                   <td className="border border-black px-2 py-1">
@@ -524,7 +525,7 @@ export default function SF2AttendanceExportPage() {
                   </td>
                   <td className="border border-black text-center font-mono">{malePercentage.toFixed(2)}%</td>
                   <td className="border border-black text-center font-mono">{femalePercentage.toFixed(2)}%</td>
-                  <td className="border border-black text-center font-bold font-mono text-emerald-900 print:text-black">{totalPercentage.toFixed(2)}%</td>
+                  <td className="border border-black text-center font-bold font-mono text-[#0B2240] print:text-black">{totalPercentage.toFixed(2)}%</td>
                 </tr>
                 <tr>
                   <td className="border border-black px-2 py-0.5 text-[8.5px]">6. Learners with 5 Consecutive Days Absent (SARDO)</td>
@@ -570,13 +571,13 @@ export default function SF2AttendanceExportPage() {
               </p>
               <div className="pt-4 text-center">
                 <p className="font-extrabold text-sm uppercase tracking-wide">
-                  DR. ROBERTO RIVERA, EdD
+                  {schoolConfig.principal.name.toUpperCase()}
                 </p>
                 <p className="text-[9px] text-slate-700 print:text-black">
-                  Punongguro / Principal IV • School ID: 107985
+                  {schoolConfig.principal.title} &middot; School ID: {schoolConfig.schoolId}
                 </p>
                 <p className="text-[8px] text-slate-500 print:text-black mt-0.5">
-                  Daine Elementary School • DepEd Division of Cavite
+                  {schoolConfig.schoolName} &middot; DepEd {schoolConfig.division}
                 </p>
               </div>
             </div>
@@ -587,8 +588,8 @@ export default function SF2AttendanceExportPage() {
 
         {/* Footer Note */}
         <div className="pt-3 mt-3 border-t border-black flex flex-col sm:flex-row items-center justify-between text-[8px] text-slate-500 print:text-black">
-          <span>DepEd School Form 2 (SF2) • Daine Elementary School • Indang District</span>
-          <span>Inilimbag mula sa Daine ES Community Portal • Petsa: Setyembre 18, 2026</span>
+          <span>DepEd School Form 2 (SF2) &middot; {schoolConfig.schoolName} &middot; {schoolConfig.district}</span>
+          <span>Inilimbag mula sa {schoolConfig.platformName} Community Portal &middot; Petsa: Setyembre 18, 2026</span>
         </div>
 
       </div>

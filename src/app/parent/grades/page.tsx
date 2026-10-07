@@ -17,6 +17,9 @@ import {
   FileText
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { schoolConfig } from '@/config/school';
+import { Badge } from '@/components/ui/badge';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 
 export default function ParentGradesPage() {
   const { students, studentGrades } = usePortal();
@@ -128,42 +131,39 @@ export default function ParentGradesPage() {
     <div className="space-y-6 pb-12">
       
       {/* Top Controls: Back, Child Switcher, Print Action */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-3 border-b border-[#E2E1DC]">
         <div>
           <div className="flex items-center gap-2">
             <Link 
               href="/parent/dashboard"
-              className="text-xs font-semibold text-[#1E3A5F] hover:underline flex items-center gap-1 mr-2"
+              className="text-xs font-semibold text-[#0B2240] hover:text-[#1B365D] hover:underline flex items-center gap-1 mr-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Family Hub</span>
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2240] font-serif">
               DepEd Form 138 / SF9
             </h1>
-            <span className="rounded-full bg-blue-100 text-[#1E3A5F] px-2.5 py-0.5 text-xs font-bold border border-blue-200">
+            <Badge variant="default">
               Opisyal na Ulat ng Pag-unlad
-            </span>
+            </Badge>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Learner Progress Report Card • Daine Elementary School (School ID: 107985)
+            Learner Progress Report Card &middot; {schoolConfig.schoolName} (School ID: <span className="tabular-nums">{schoolConfig.schoolId}</span>)
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {/* Child Switcher */}
-          <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
-            {myChildren.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setSelectedChildId(c.id)}
-                className={`px-3 py-1.5 rounded-lg transition ${selectedChildId === c.id ? 'bg-white text-[#1E3A5F] shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}
-              >
-                {c.firstName} ({c.classroomName})
-              </button>
-            ))}
-          </div>
+          {/* Child Switcher: Reusable SegmentedControl */}
+          <SegmentedControl
+            ariaLabel="Piliin ang anak"
+            value={selectedChildId}
+            onChange={(val) => setSelectedChildId(val)}
+            options={myChildren.map((c) => ({
+              value: c.id,
+              label: `${c.firstName} (${c.classroomName})`,
+            }))}
+          />
 
           <button
             type="button"
@@ -171,42 +171,42 @@ export default function ParentGradesPage() {
               window.print();
               toast.success('Ihinahanda ang opisyal na DepEd SF9 para sa pag-print...');
             }}
-            className="flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] hover:bg-[#152840] text-white px-4 py-2 text-xs font-semibold transition shadow-xs"
+            className="flex items-center gap-1.5 rounded-md bg-[#0B2240] hover:bg-[#1B365D] text-white px-3.5 py-2 text-xs font-semibold transition"
           >
-            <Printer className="h-4 w-4 text-amber-300" />
+            <Printer className="h-4 w-4 text-[#C29B38]" />
             <span>I-print ang SF9</span>
           </button>
         </div>
       </div>
 
       {/* Official DepEd SF9 Report Card Document Container */}
-      <div className="rounded-2xl border border-[#E5E0D8] p-4 sm:p-8 bg-white space-y-6 shadow-xs print:shadow-none print:border-none print:p-0">
+      <div className="rounded-xl border border-[#E2E1DC] p-4 sm:p-8 bg-white space-y-6 shadow-xs print:shadow-none print:border-none print:p-0">
         
         {/* DepEd Institutional Document Header */}
-        <div className="text-center space-y-1 pb-4 border-b-2 border-slate-900">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-700">Republika ng Pilipinas • Kagawaran ng Edukasyon</div>
-          <div className="text-xs text-slate-600">Rehiyon IV-A (CALABARZON) • Sangay ng Cavite • Distrito ng Indang</div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 uppercase pt-1">
-            Daine Elementary School
+        <div className="text-center space-y-1 pb-4 border-b border-[#0B2240]">
+          <div className="text-xs font-bold uppercase tracking-wider text-slate-700">Republika ng Pilipinas &middot; Kagawaran ng Edukasyon</div>
+          <div className="text-xs text-slate-600">{schoolConfig.region} &middot; {schoolConfig.division} &middot; {schoolConfig.district}</div>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0B2240] font-serif uppercase pt-1">
+            {schoolConfig.schoolName}
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-700 font-medium">
-            <span>School ID: <strong className="font-mono">107985</strong></span>
-            <span>•</span>
-            <span>School Year: <strong>2026–2027</strong></span>
-            <span>•</span>
-            <span>Curriculum: <strong>K to 12 / MATATAG</strong></span>
+            <span>School ID: <strong className="tabular-nums">{schoolConfig.schoolId}</strong></span>
+            <span>&middot;</span>
+            <span>School Year: <strong className="tabular-nums">{schoolConfig.schoolYear}</strong></span>
+            <span>&middot;</span>
+            <span>Curriculum: <strong>{schoolConfig.curriculum}</strong></span>
           </div>
         </div>
 
         {/* Learner Information Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-[#FAF6EE] p-4 sm:p-5 rounded-2xl border border-[#E5E0D8] text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-[#F8F7F4] p-4 sm:p-5 rounded-lg border border-[#E2E1DC] text-xs">
           <div>
             <span className="text-slate-500 block font-medium">Pangalan ng Mag-aaral:</span>
             <strong className="text-slate-900 text-sm">{activeChild.firstName} {activeChild.middleName} {activeChild.lastName}</strong>
           </div>
           <div>
             <span className="text-slate-500 block font-medium">Learner Reference No. (LRN):</span>
-            <strong className="font-mono text-[#1E3A5F] text-sm">{activeChild.lrn}</strong>
+            <strong className="tabular-nums text-[#0B2240] text-sm">{activeChild.lrn}</strong>
           </div>
           <div>
             <span className="text-slate-500 block font-medium">Baitang at Pangkat:</span>
@@ -218,52 +218,53 @@ export default function ParentGradesPage() {
           </div>
         </div>
 
-        {/* Prominent & Spacious General Average Top Card */}
-        <div className="rounded-2xl bg-[#FAF6EE] border border-[#E5E0D8] p-4 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* General Average Institutional Card */}
+        <div className="rounded-lg bg-[#F8F7F4] border border-[#E2E1DC] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-amber-100 border border-amber-300 text-amber-950 flex items-center justify-center font-bold text-xl sm:text-2xl shadow-xs shrink-0">
-              🏆
+            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-md bg-[#0B2240] text-white flex items-center justify-center font-bold text-xl shrink-0">
+              <Award className="h-6 w-6 text-[#C29B38]" />
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                   Heneral na Marka (General Average)
                 </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                  PASSED (Naipasa)
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-slate-800 border border-[#E2E1DC]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                  <span>PASSED (Naipasa)</span>
                 </span>
               </div>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight font-mono">
+                <span className="text-3xl sm:text-4xl font-bold text-[#0B2240] tracking-tight tabular-nums font-serif">
                   {finalGeneralAverage}%
                 </span>
-                <span className="text-sm sm:text-base font-extrabold text-[#1E3A5F]">
+                <span className="text-sm sm:text-base font-semibold text-[#0B2240]">
                   {honorRollEligibility}
                 </span>
               </div>
               <p className="text-xs text-slate-600">
-                Alinsunod sa DepEd Order No. 8, s. 2015 & DO 36, s. 2016 (Awards and Recognition).
+                Alinsunod sa DepEd Order No. 8, s. 2015 at DO 36, s. 2016 (Awards and Recognition).
               </p>
             </div>
           </div>
 
           {/* Quarterly Progression Tally */}
-          <div className="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-2 self-stretch sm:self-start md:self-auto bg-white p-2 rounded-xl border border-[#E5E0D8] shadow-xs">
-            <div className="text-center px-1 sm:px-3 py-1 border-r border-slate-100">
-              <span className="text-[10px] text-slate-400 font-bold block uppercase">Q1</span>
-              <span className="text-xs sm:text-sm font-mono font-bold text-slate-800">{q1Avg}</span>
+          <div className="grid grid-cols-4 divide-x divide-[#E2E1DC] border border-[#E2E1DC] rounded-md bg-white text-center">
+            <div className="px-3 py-2">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Q1</span>
+              <span className="text-xs sm:text-sm tabular-nums font-semibold text-slate-900">{q1Avg}</span>
             </div>
-            <div className="text-center px-1 sm:px-3 py-1 border-r border-slate-100">
-              <span className="text-[10px] text-slate-400 font-bold block uppercase">Q2</span>
-              <span className="text-xs sm:text-sm font-mono font-bold text-slate-800">{q2Avg}</span>
+            <div className="px-3 py-2">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Q2</span>
+              <span className="text-xs sm:text-sm tabular-nums font-semibold text-slate-900">{q2Avg}</span>
             </div>
-            <div className="text-center px-1 sm:px-3 py-1 border-r border-slate-100">
-              <span className="text-[10px] text-slate-400 font-bold block uppercase">Q3</span>
-              <span className="text-xs sm:text-sm font-mono font-bold text-slate-800">{q3Avg}</span>
+            <div className="px-3 py-2">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Q3</span>
+              <span className="text-xs sm:text-sm tabular-nums font-semibold text-slate-900">{q3Avg}</span>
             </div>
-            <div className="text-center px-1 sm:px-3 py-1">
-              <span className="text-[10px] text-slate-400 font-bold block uppercase">Q4</span>
-              <span className="text-xs sm:text-sm font-mono font-bold text-slate-800">{q4Avg}</span>
+            <div className="px-3 py-2">
+              <span className="text-[10px] text-slate-500 font-semibold block uppercase">Q4</span>
+              <span className="text-xs sm:text-sm tabular-nums font-semibold text-slate-900">{q4Avg}</span>
             </div>
           </div>
         </div>
@@ -271,53 +272,53 @@ export default function ParentGradesPage() {
         {/* Academic Performance / Learning Areas Table (Report on Learning Progress) */}
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-2">
-              <BookOpenCheck className="h-4 w-4 text-[#1E3A5F]" />
+            <h3 className="text-sm font-bold text-[#0B2240] font-serif uppercase tracking-wide flex items-center gap-2">
+              <BookOpenCheck className="h-4 w-4 text-[#0B2240]" />
               <span>Ulat sa Pag-unlad sa Pagkatuto (Report on Learning Progress and Achievement)</span>
             </h3>
-            <span className="text-xs text-slate-500 font-mono">Passing Grade: 75</span>
+            <span className="text-xs text-slate-600 tabular-nums">Passing Grade: 75</span>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-300">
+          <div className="overflow-x-auto rounded-lg border border-[#E2E1DC]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#1E3A5F] text-white font-bold border-b border-slate-300">
-                  <th className="px-4 py-3.5 border-r border-white/20">Mga Asignatura / Learning Areas</th>
-                  <th className="px-4 py-3.5 text-center border-r border-white/20 w-16">1</th>
-                  <th className="px-4 py-3.5 text-center border-r border-white/20 w-16">2</th>
-                  <th className="px-4 py-3.5 text-center border-r border-white/20 w-16">3</th>
-                  <th className="px-4 py-3.5 text-center border-r border-white/20 w-16">4</th>
-                  <th className="px-4 py-3.5 text-center border-r border-white/20 w-28">Huling Marka (Final)</th>
-                  <th className="px-4 py-3.5 text-center w-36">Pasya (Remarks)</th>
+                <tr className="bg-[#F8F7F4] text-slate-800 font-semibold border-b border-[#E2E1DC]">
+                  <th className="px-4 py-3 border-r border-[#E2E1DC]">Mga Asignatura / Learning Areas</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">1</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">2</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">3</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">4</th>
+                  <th className="px-4 py-3 text-center border-r border-[#E2E1DC] w-28">Huling Marka (Final)</th>
+                  <th className="px-4 py-3 text-center w-36">Pasya (Remarks)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#E2E1DC]">
                 {tableRows.map((row, idx) => (
-                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900 border-r border-slate-200">{row.subject}</td>
-                    <td className="px-4 py-3.5 text-center font-mono text-slate-700 border-r border-slate-200">{row.q1}</td>
-                    <td className="px-4 py-3.5 text-center font-mono text-slate-700 border-r border-slate-200">{row.q2}</td>
-                    <td className="px-4 py-3.5 text-center font-mono text-slate-700 border-r border-slate-200">{row.q3}</td>
-                    <td className="px-4 py-3.5 text-center font-mono text-slate-700 border-r border-slate-200">{row.q4}</td>
-                    <td className="px-4 py-3.5 text-center font-mono font-extrabold text-[#1E3A5F] border-r border-slate-200 bg-blue-50/40">
+                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FBFBFA]'}>
+                    <td className="px-4 py-3 font-medium text-slate-900 border-r border-[#E2E1DC]">{row.subject}</td>
+                    <td className="px-3 py-3 text-center tabular-nums text-slate-700 border-r border-[#E2E1DC]">{row.q1}</td>
+                    <td className="px-3 py-3 text-center tabular-nums text-slate-700 border-r border-[#E2E1DC]">{row.q2}</td>
+                    <td className="px-3 py-3 text-center tabular-nums text-slate-700 border-r border-[#E2E1DC]">{row.q3}</td>
+                    <td className="px-3 py-3 text-center tabular-nums text-slate-700 border-r border-[#E2E1DC]">{row.q4}</td>
+                    <td className="px-4 py-3 text-center tabular-nums font-bold text-[#0B2240] border-r border-[#E2E1DC] bg-[#F8F7F4]/60">
                       {row.finalGrade}
                     </td>
-                    <td className="px-4 py-3.5 text-center font-bold text-emerald-800">
+                    <td className="px-4 py-3 text-center font-semibold text-slate-800">
                       {row.remarks}
                     </td>
                   </tr>
                 ))}
                 {/* General Average Row */}
-                <tr className="bg-[#FAF6EE] font-extrabold text-slate-950 border-t-2 border-slate-300">
-                  <td className="px-4 py-3.5 border-r border-slate-300 uppercase">Heneral na Marka (General Average)</td>
-                  <td className="px-4 py-3.5 text-center font-mono border-r border-slate-300 text-[#1E3A5F]">{q1Avg}</td>
-                  <td className="px-4 py-3.5 text-center font-mono border-r border-slate-300 text-[#1E3A5F]">{q2Avg}</td>
-                  <td className="px-4 py-3.5 text-center font-mono border-r border-slate-300 text-[#1E3A5F]">{q3Avg}</td>
-                  <td className="px-4 py-3.5 text-center font-mono border-r border-slate-300 text-[#1E3A5F]">{q4Avg}</td>
-                  <td className="px-4 py-3.5 text-center font-mono text-base text-emerald-800 border-r border-slate-300 bg-emerald-50">
+                <tr className="bg-[#F8F7F4] font-bold text-slate-900 border-t-2 border-[#E2E1DC]">
+                  <td className="px-4 py-3.5 border-r border-[#E2E1DC] uppercase">Heneral na Marka (General Average)</td>
+                  <td className="px-3 py-3.5 text-center tabular-nums border-r border-[#E2E1DC] text-[#0B2240]">{q1Avg}</td>
+                  <td className="px-3 py-3.5 text-center tabular-nums border-r border-[#E2E1DC] text-[#0B2240]">{q2Avg}</td>
+                  <td className="px-3 py-3.5 text-center tabular-nums border-r border-[#E2E1DC] text-[#0B2240]">{q3Avg}</td>
+                  <td className="px-3 py-3.5 text-center tabular-nums border-r border-[#E2E1DC] text-[#0B2240]">{q4Avg}</td>
+                  <td className="px-4 py-3.5 text-center tabular-nums text-base text-[#0B2240] border-r border-[#E2E1DC] bg-white font-serif">
                     {finalGeneralAverage}
                   </td>
-                  <td className="px-4 py-3.5 text-center text-emerald-800 font-extrabold bg-emerald-50">
+                  <td className="px-4 py-3.5 text-center text-[#0B2240] font-bold bg-white">
                     PASSED (Naipasa)
                   </td>
                 </tr>
@@ -329,33 +330,33 @@ export default function ParentGradesPage() {
         {/* Observed Core Values (DepEd Order No. 8, s. 2015) */}
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wide">
+            <h3 className="text-sm font-bold text-[#0B2240] font-serif uppercase tracking-wide">
               Ulat ukol sa Pag-unlad ng Pagkatao (Report on Learner's Observed Core Values)
             </h3>
-            <span className="text-xs text-slate-500 font-mono">DO 8, s. 2015</span>
+            <span className="text-xs text-slate-500 tabular-nums">DO 8, s. 2015</span>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-300">
+          <div className="overflow-x-auto rounded-lg border border-[#E2E1DC]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#FAF6EE] text-slate-900 font-bold border-b border-slate-300">
-                  <th className="px-4 py-3.5 border-r border-slate-300 w-44">Pangunahing Pagpapahalaga (Core Values)</th>
-                  <th className="px-4 py-3.5 border-r border-slate-300">Mga Pamantayang Kilos (Behavior Statements)</th>
-                  <th className="px-4 py-3.5 text-center border-r border-slate-300 w-16">Q1</th>
-                  <th className="px-4 py-3.5 text-center border-r border-slate-300 w-16">Q2</th>
-                  <th className="px-4 py-3.5 text-center border-r border-slate-300 w-16">Q3</th>
-                  <th className="px-4 py-3.5 text-center w-16">Q4</th>
+                <tr className="bg-[#F8F7F4] text-slate-800 font-semibold border-b border-[#E2E1DC]">
+                  <th className="px-4 py-3 border-r border-[#E2E1DC] w-48">Pangunahing Pagpapahalaga (Core Values)</th>
+                  <th className="px-4 py-3 border-r border-[#E2E1DC]">Mga Pamantayang Kilos (Behavior Statements)</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">Q1</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">Q2</th>
+                  <th className="px-3 py-3 text-center border-r border-[#E2E1DC] w-14">Q3</th>
+                  <th className="px-3 py-3 text-center w-14">Q4</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#E2E1DC]">
                 {coreValues.map((cv, i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
-                    <td className="px-4 py-3.5 font-bold text-slate-900 border-r border-slate-200">{cv.coreValue}</td>
-                    <td className="px-4 py-3.5 text-slate-600 border-r border-slate-200">{cv.behaviorStatement}</td>
-                    <td className="px-4 py-3.5 text-center font-bold text-emerald-700 border-r border-slate-200 bg-emerald-50/40">{cv.q1}</td>
-                    <td className="px-4 py-3.5 text-center font-bold text-emerald-700 border-r border-slate-200 bg-emerald-50/40">{cv.q2}</td>
-                    <td className="px-4 py-3.5 text-center font-bold text-emerald-700 border-r border-slate-200 bg-emerald-50/40">{cv.q3}</td>
-                    <td className="px-4 py-3.5 text-center font-bold text-emerald-700 bg-emerald-50/40">{cv.q4}</td>
+                  <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-[#FBFBFA]'}>
+                    <td className="px-4 py-3 font-semibold text-slate-900 border-r border-[#E2E1DC]">{cv.coreValue}</td>
+                    <td className="px-4 py-3 text-slate-600 border-r border-[#E2E1DC]">{cv.behaviorStatement}</td>
+                    <td className="px-3 py-3 text-center font-bold text-[#0B2240] border-r border-[#E2E1DC]">{cv.q1}</td>
+                    <td className="px-3 py-3 text-center font-bold text-[#0B2240] border-r border-[#E2E1DC]">{cv.q2}</td>
+                    <td className="px-3 py-3 text-center font-bold text-[#0B2240] border-r border-[#E2E1DC]">{cv.q3}</td>
+                    <td className="px-3 py-3 text-center font-bold text-[#0B2240]">{cv.q4}</td>
                   </tr>
                 ))}
               </tbody>
@@ -364,41 +365,41 @@ export default function ParentGradesPage() {
 
           {/* Core Values Legend */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
-              <strong className="text-emerald-700 font-bold font-mono">AO</strong> — Palaging Ginagawa (Always Observed)
+            <div className="p-2.5 bg-[#F8F7F4] border border-[#E2E1DC] rounded-md text-slate-700">
+              <strong className="text-[#0B2240] font-semibold">AO</strong> - Palaging Ginagawa (Always Observed)
             </div>
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
-              <strong className="text-blue-700 font-bold font-mono">SO</strong> — Madalas Ginagawa (Sometimes Observed)
+            <div className="p-2.5 bg-[#F8F7F4] border border-[#E2E1DC] rounded-md text-slate-700">
+              <strong className="text-[#0B2240] font-semibold">SO</strong> - Madalas Ginagawa (Sometimes Observed)
             </div>
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
-              <strong className="text-amber-700 font-bold font-mono">RO</strong> — Bihirang Ginagawa (Rarely Observed)
+            <div className="p-2.5 bg-[#F8F7F4] border border-[#E2E1DC] rounded-md text-slate-700">
+              <strong className="text-[#0B2240] font-semibold">RO</strong> - Bihirang Ginagawa (Rarely Observed)
             </div>
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700">
-              <strong className="text-rose-700 font-bold font-mono">NO</strong> — Hindi Ginagawa (Not Observed)
+            <div className="p-2.5 bg-[#F8F7F4] border border-[#E2E1DC] rounded-md text-slate-700">
+              <strong className="text-[#0B2240] font-semibold">NO</strong> - Hindi Ginagawa (Not Observed)
             </div>
           </div>
         </div>
 
         {/* DepEd Official Signatures Strip */}
-        <div className="pt-6 border-t-2 border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-8 text-center text-xs">
+        <div className="pt-6 border-t border-[#E2E1DC] grid grid-cols-1 sm:grid-cols-2 gap-8 text-center text-xs">
           <div className="space-y-1">
-            <div className="h-10 flex items-center justify-center font-cursive text-lg text-slate-800">
+            <div className="h-9 flex items-center justify-center font-serif italic text-base text-slate-800">
               {activeChild.gradeLevel === '4' ? 'Maria Santos' : 'Aris Bautista'}
             </div>
-            <div className="border-t border-slate-400 font-bold text-slate-900 pt-1">
+            <div className="border-t border-slate-400 font-bold text-slate-900 pt-1 tracking-wide">
               {activeChild.gradeLevel === '4' ? 'GNG. MARIA SANTOS' : 'G. ARIS BAUTISTA'}
             </div>
             <div className="text-slate-500">Gurong Tagapayo (Class Adviser)</div>
           </div>
 
           <div className="space-y-1">
-            <div className="h-10 flex items-center justify-center font-cursive text-lg text-slate-800">
-              Roberto Rivera, EdD
+            <div className="h-9 flex items-center justify-center font-serif italic text-base text-slate-800">
+              {schoolConfig.principal.name}
             </div>
-            <div className="border-t border-slate-400 font-bold text-slate-900 pt-1">
-              DR. ELENA RIVERA
+            <div className="border-t border-slate-400 font-bold text-slate-900 pt-1 tracking-wide uppercase">
+              {schoolConfig.principal.name}
             </div>
-            <div className="text-slate-500">Principal IV / Punongguro</div>
+            <div className="text-slate-500">{schoolConfig.principal.title}</div>
           </div>
         </div>
 

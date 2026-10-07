@@ -42,6 +42,7 @@ import {
   INITIAL_INVITES,
   getDepEdDescriptor
 } from './portal-store';
+import { schoolConfig } from '@/config/school';
 import {
   recordAttendanceAction,
   markAllPresentAction,
@@ -611,7 +612,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       signatureDataUrl,
       chaperoneVolunteered,
       emergencyPhone,
-      barangayAddress: barangayAddress || 'Brgy. Daine I, Indang, Cavite',
+      barangayAddress: barangayAddress || `Brgy. Central, ${schoolConfig.municipality}, ${schoolConfig.province}`,
       signedAt: new Date().toLocaleString()
     };
     setPermissionSlipSignatures(prev => {
@@ -659,7 +660,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     };
     setInviteTokens(prev => prev.map(t => t.id === matched.id ? { ...t, claimedAt: new Date().toLocaleString() } : t));
     setCurrentProfile(newProfile);
-    return { success: true, message: `Malugod na pagdating sa Daine Elementary School, ${fullName}! Nakakabit na ang iyong account.`, profile: newProfile };
+    return { success: true, message: `Malugod na pagdating sa ${schoolConfig.schoolName}, ${fullName}! Nakakabit na ang iyong account.`, profile: newProfile };
   };
 
   const createAnnouncement = (
@@ -701,7 +702,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       phone,
       photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
       isAuthorized: true,
-      governmentIdType: governmentIdType || 'PhilSys National ID / Barangay Daine ID',
+      governmentIdType: governmentIdType || 'PhilSys National ID / Barangay ID',
       idNumber: idNumber || 'CRN-2026-0192',
       notes: notes || 'Verified emergency contact and authorized dismissal pickup.'
     };

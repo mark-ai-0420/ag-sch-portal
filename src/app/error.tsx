@@ -12,6 +12,7 @@ import {
   Mail,
   Phone
 } from 'lucide-react';
+import { schoolConfig } from '@/config/school';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -30,14 +31,12 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         
         {/* Header Plaque */}
         <div className="text-center space-y-2">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-900 border border-amber-300/70 shadow-sm">
-            <ShieldAlert className="h-8 w-8 text-amber-800" />
+          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-900 border border-amber-200 shadow-xs">
+            <ShieldAlert className="h-8 w-8 text-amber-700" />
           </div>
           <div>
-            <span className="brass-plaque inline-flex items-center gap-1.5 rounded px-3 py-0.5 text-[11px] font-mono font-bold tracking-wider uppercase shadow-xs">
-              <span className="brass-rivet" />
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-mono font-medium tracking-wide bg-[#F2F1ED] text-[#1B365D] border border-[#E2E1DC]">
               <span>DepEd Cavite • Helpdesk & Recovery Desk • School ID: 107985</span>
-              <span className="brass-rivet" />
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -48,12 +47,8 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           </p>
         </div>
 
-        {/* Tactile Recovery Card with Oak Wood Trim */}
-        <div className="cubby-card bg-white border border-[#E5E0D8] shadow-md overflow-hidden rounded-2xl">
-          
-          {/* Warm Oak Wood Top Trim */}
-          <div className="h-2 w-full wood-trim" />
-
+        {/* Recovery Card */}
+        <div className="cubby-card bg-white border border-[#E2E1DC] shadow-sm overflow-hidden rounded-2xl">
           <div className="p-5 sm:p-6 space-y-5">
             
             {/* Error Diagnostics Box */}
@@ -101,15 +96,15 @@ export default function GlobalError({ error, reset }: ErrorProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600">
                 <div className="flex items-center gap-1.5">
                   <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                  <span>mariaelena.santos@deped.gov.ph</span>
+                  <span>{schoolConfig.email}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                  <span>+63 917 555 1040 (Room 104)</span>
+                  <span>{schoolConfig.phone}</span>
                 </div>
               </div>
               <p className="text-[10px] text-slate-600 pt-1">
-                Daine Elementary School, District of Indang, Division of Cavite (School ID: 107985).
+                {schoolConfig.schoolName}, {schoolConfig.district}, {schoolConfig.division} (School ID: {schoolConfig.schoolId}).
               </p>
             </div>
 

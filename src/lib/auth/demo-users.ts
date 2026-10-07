@@ -9,7 +9,7 @@ export interface DemoAccount {
   aliases: string[];
 }
 
-export const DEMO_PASSWORDS = ['password123', 'Daine2026!'];
+export const DEMO_PASSWORDS = ['password123', 'SchoolConnect2026!', 'Daine2026!'];
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   {

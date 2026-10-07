@@ -7,6 +7,7 @@ import { usePortal } from '@/lib/store/portal-context';
 import { AbsenceExcuse } from '@/types/database';
 import { ArrowLeft, Clock, Upload, CheckCircle2, HeartPulse, IdCard } from 'lucide-react';
 import { toast } from 'sonner';
+import { schoolConfig } from '@/config/school';
 
 export default function NewAbsenceExcusePage() {
   const router = useRouter();
@@ -50,20 +51,20 @@ export default function NewAbsenceExcusePage() {
       <div>
         <Link 
           href="/parent/attendance"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E3A5F] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2240] hover:text-[#1B365D] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Bumalik sa Talaan ng Pagliban</span>
         </Link>
       </div>
 
-      <div className="cubby-card p-6 bg-white border-[#E5E0D8] space-y-5 shadow-xs">
+      <div className="p-6 bg-white border border-[#E2E1DC] rounded-xl space-y-5 shadow-xs">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#1E3A5F] px-2.5 py-0.5 rounded-full border border-blue-200">
+          <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider bg-[#F8F7F4] text-slate-800 px-2.5 py-0.5 rounded-md border border-[#E2E1DC]">
             DepEd Cavite Form SF2
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Pagsusumite ng Digital na Liham Pagliban</h1>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0B2240] font-serif mt-1">Pagsusumite ng Digital na Liham Pagliban</h1>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
             Alinsunod sa mga alituntunin ng DepEd, ang pagliban ay kailangang maipagbigay-alam sa loob ng 48 oras kalakip ang nararapat na katibayan.
           </p>
         </div>
@@ -74,7 +75,7 @@ export default function NewAbsenceExcusePage() {
             <select
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] outline-none font-medium"
+              className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#1B365D] focus:ring-1 focus:ring-[#1B365D] outline-none font-medium"
             >
               {myChildren.map((child) => {
                 const childFullName = child.firstName === 'Juan' 
@@ -84,7 +85,7 @@ export default function NewAbsenceExcusePage() {
                   : `${child.firstName} ${child.lastName} (${child.classroomName})`;
                 return (
                   <option key={child.id} value={child.id}>
-                    {childFullName} — LRN: {child.lrn}
+                    {childFullName} - LRN: {child.lrn}
                   </option>
                 );
               })}
@@ -96,7 +97,7 @@ export default function NewAbsenceExcusePage() {
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value as AbsenceExcuse['reason'])}
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] outline-none font-medium"
+              className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 focus:border-[#1B365D] focus:ring-1 focus:ring-[#1B365D] outline-none font-medium"
             >
               <option value="sickness">Karamdaman / Sakit (Ubo, sipon, hika, lagnat)</option>
               <option value="medical_clinic">Konsultasyon sa Barangay Health Center / Ospital</option>
@@ -114,7 +115,7 @@ export default function NewAbsenceExcusePage() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] outline-none"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#1B365D] focus:ring-1 focus:ring-[#1B365D] outline-none tabular-nums"
               />
             </div>
             <div>
@@ -123,7 +124,7 @@ export default function NewAbsenceExcusePage() {
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] outline-none"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#1B365D] focus:ring-1 focus:ring-[#1B365D] outline-none tabular-nums"
               />
             </div>
           </div>
@@ -135,37 +136,37 @@ export default function NewAbsenceExcusePage() {
               onChange={(e) => setNotes(e.target.value)}
               rows={4}
               placeholder="Ilarawan po ang sintomas, reseta ng gamot mula sa Barangay Health Center, o sitwasyon sa tahanan..."
-              className="w-full rounded-xl border border-slate-300 p-3 text-xs focus:border-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] outline-none leading-relaxed"
+              className="w-full rounded-md border border-slate-300 bg-white p-3 text-xs text-slate-900 focus:border-[#1B365D] focus:ring-1 focus:ring-[#1B365D] outline-none leading-relaxed"
             />
           </div>
 
-          {/* Barangay Daine Health Center consult slip upload simulation */}
-          <div className="p-3.5 bg-[#FAF6EE] rounded-xl border border-dashed border-[#D1C9BE] flex items-center justify-between">
+          {/* Barangay Health Center consult slip upload simulation */}
+          <div className="p-3.5 bg-[#F8F7F4] rounded-md border border-[#E2E1DC] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-white border border-slate-200 text-[#1E3A5F] flex items-center justify-center">
-                <HeartPulse className="h-5 w-5" />
+              <div className="h-9 w-9 rounded-md bg-white border border-[#E2E1DC] text-[#0B2240] flex items-center justify-center">
+                <HeartPulse className="h-5 w-5 text-slate-600" />
               </div>
               <div>
-                <div className="text-xs font-bold text-slate-800">Maglakip ng Barangay Daine Health Center Slip</div>
+                <div className="text-xs font-bold text-[#0B2240]">Maglakip ng Barangay Health Center Slip</div>
                 <div className="text-[10px] text-slate-500">Katibayan mula sa Rural Health Unit / Doktor (PDF o Larawan)</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setDoctorNoteAttached(!doctorNoteAttached)}
-              className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${
+              className={`text-xs font-semibold px-3 py-1.5 rounded-md border transition ${
                 doctorNoteAttached 
-                  ? 'bg-emerald-100 text-emerald-900 border-emerald-300 shadow-xs' 
-                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                  ? 'bg-white text-slate-800 border-[#E2E1DC] shadow-xs' 
+                  : 'bg-white text-slate-700 border-[#E2E1DC] hover:bg-[#F8F7F4]'
               }`}
             >
-              {doctorNoteAttached ? '✓ Nakalakip (brgy-daine-health-center-slip.pdf)' : '+ Maglakip ng Slip'}
+              {doctorNoteAttached ? 'Nakalakip (barangay-health-center-slip.pdf)' : '+ Maglakip ng Slip'}
             </button>
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-amber-800 hover:bg-amber-900 text-white py-3 text-xs font-semibold transition shadow-xs flex items-center justify-center gap-2"
+            className="w-full rounded-md bg-[#0B2240] hover:bg-[#1B365D] text-white py-3 text-xs font-semibold transition flex items-center justify-center gap-2"
           >
             <span>Ipasa ang Liham Pagliban sa Tanggapan ng Punong-Guro</span>
           </button>

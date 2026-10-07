@@ -13,6 +13,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { logoutAction } from '@/lib/auth/actions';
+import { schoolConfig } from '@/config/school';
 
 export default function UnauthorizedPage() {
   const { currentProfile } = usePortal();
@@ -36,7 +37,7 @@ export default function UnauthorizedPage() {
         {/* School Header Badge */}
         <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-900 border border-amber-200 px-3.5 py-1 text-xs font-semibold shadow-xs">
           <GraduationCap className="h-4 w-4 text-amber-800" />
-          <span>Daine Elementary School • School ID: 107985 • Indang, Cavite</span>
+          <span>{schoolConfig.schoolName} &middot; School ID: {schoolConfig.schoolId} &middot; {schoolConfig.municipality}, {schoolConfig.province}</span>
         </div>
 
         {/* Tactile 403 Card */}
@@ -67,9 +68,9 @@ export default function UnauthorizedPage() {
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               <span className={`px-3 py-1 rounded-lg font-bold text-xs ${
-                currentProfile?.role === 'admin' ? 'bg-purple-100 text-purple-900 border border-purple-200' :
+                currentProfile?.role === 'admin' ? 'bg-[#F1EFEA] text-[#0B2240] border border-[#D6D3CB]' :
                 currentProfile?.role === 'teacher' ? 'bg-amber-100 text-amber-900 border border-amber-200' :
-                currentProfile?.role === 'parent' ? 'bg-emerald-100 text-emerald-900 border border-emerald-200' :
+                currentProfile?.role === 'parent' ? 'bg-emerald-100 text-[#0B2240] border border-emerald-200' :
                 'bg-slate-200 text-slate-800'
               }`}>
                 {roleName}
@@ -114,7 +115,7 @@ export default function UnauthorizedPage() {
 
         <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5 font-medium">
           <LockKeyhole className="h-3.5 w-3.5 text-slate-400" />
-          <span>Daine Elementary School Route Security System • Indang, Cavite</span>
+          <span>{schoolConfig.platformName} Route Security System &middot; {schoolConfig.municipality}, {schoolConfig.province}</span>
         </p>
 
       </div>

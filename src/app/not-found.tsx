@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { School, ArrowLeft, Home, FileQuestion, HelpCircle, ShieldAlert } from 'lucide-react';
+import { schoolConfig } from '@/config/school';
 
 export default function NotFound() {
   return (
@@ -7,15 +8,13 @@ export default function NotFound() {
       <div className="w-full max-w-lg space-y-6 text-center">
         
         {/* Institutional Medallion Badge */}
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-900 border border-amber-300 shadow-sm mx-auto">
+        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1EFEA] text-slate-800 border border-[#D6D3CB] shadow-sm mx-auto">
           <FileQuestion className="h-8 w-8 text-amber-800" />
         </div>
 
         <div className="space-y-1">
-          <div className="brass-plaque inline-flex items-center gap-1.5 rounded px-3 py-0.5 text-[11px] font-mono font-bold tracking-wider uppercase shadow-xs">
-            <span className="brass-rivet" />
+          <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-mono font-medium tracking-wide bg-[#F2F1ED] text-[#1B365D] border border-[#E2E1DC]">
             <span>DepEd Cavite • Talaan ng Sistema • School ID: 107985</span>
-            <span className="brass-rivet" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight pt-2">
             Hindi Natagpuan ang Pahina (404)
@@ -25,9 +24,8 @@ export default function NotFound() {
           </p>
         </div>
 
-        {/* Tactile Card with Oak Wood Trim */}
-        <div className="cubby-card bg-white border border-[#E5E0D8] shadow-md overflow-hidden rounded-2xl text-left">
-          <div className="h-2 w-full wood-trim" />
+        {/* Card */}
+        <div className="cubby-card bg-white border border-[#E2E1DC] shadow-sm overflow-hidden rounded-2xl text-left">
           
           <div className="p-6 space-y-4">
             <div className="rounded-xl bg-[#FAF6EE] border border-[#E5E0D8] p-4 text-xs space-y-2 text-slate-700">
@@ -62,7 +60,7 @@ export default function NotFound() {
         </div>
 
         <p className="text-[11px] text-slate-500 font-medium">
-          Daine Elementary School, Indang, Cavite • Tanggapan ng Punong-Guro
+          {schoolConfig.schoolName}, {schoolConfig.municipality}, {schoolConfig.province} &middot; Tanggapan ng Punong-Guro
         </p>
 
       </div>
